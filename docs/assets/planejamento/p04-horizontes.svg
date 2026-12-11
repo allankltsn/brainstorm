@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1156" height="570" viewBox="0 0 1156 570" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" role="img" aria-label="A view Horizontes e a fatia por Área">
+<title>A view Horizontes e a fatia por Área</title>
+<defs></defs>
+<rect width="1156" height="570" rx="16" fill="#0b1220"/>
+<rect x="36" y="28" width="34" height="4" rx="2" fill="#2dd4bf"/>
+<text x="36" y="58" font-size="20" font-weight="800" fill="#e2e8f0">A view Horizontes e a fatia por Área</text>
+<text x="36" y="80" font-size="12.5" fill="#94a3b8">Ilustração: itens fictícios, não dados reais. A coluna é o campo Horizonte; a etiqueta no canto é o campo Área</text>
+
+
+<rect x="36" y="116" width="250" height="72" rx="11" fill="#3a2b0a" stroke="#fbbf24" stroke-width="1.6"/>
+<text x="161.0" y="147.0" font-size="13.5" font-weight="700" fill="#e2e8f0" text-anchor="middle">Agora</text>
+<text x="161.0" y="165.0" font-size="11" fill="#94a3b8" text-anchor="middle">janela de 14 dias</text>
+<rect x="314" y="116" width="250" height="72" rx="11" fill="#3a2b0a" stroke="#fbbf24" stroke-width="1.6"/>
+<text x="439.0" y="147.0" font-size="13.5" font-weight="700" fill="#e2e8f0" text-anchor="middle">Próximo</text>
+<text x="439.0" y="165.0" font-size="11" fill="#94a3b8" text-anchor="middle">janela de 45 dias</text>
+<rect x="592" y="116" width="250" height="72" rx="11" fill="#3a2b0a" stroke="#fbbf24" stroke-width="1.6"/>
+<text x="717.0" y="147.0" font-size="13.5" font-weight="700" fill="#e2e8f0" text-anchor="middle">Depois</text>
+<text x="717.0" y="165.0" font-size="11" fill="#94a3b8" text-anchor="middle">janela de 90 dias</text>
+<rect x="870" y="116" width="250" height="72" rx="11" fill="#3a2b0a" stroke="#fbbf24" stroke-width="1.6"/>
+<text x="995.0" y="147.0" font-size="13.5" font-weight="700" fill="#e2e8f0" text-anchor="middle">Algum dia</text>
+<text x="995.0" y="165.0" font-size="11" fill="#94a3b8" text-anchor="middle">janela de 180 dias</text>
+<rect x="36" y="208" width="250" height="72" rx="11" fill="#1b2538" stroke="#94a3b8" stroke-width="1.6"/>
+<text x="161.0" y="230.5" font-size="13.5" font-weight="700" fill="#e2e8f0" text-anchor="middle">[E-01] Lembretes que trazem</text>
+<text x="161.0" y="247.5" font-size="13.5" font-weight="700" fill="#e2e8f0" text-anchor="middle">o aluno de volta</text>
+<text x="161.0" y="265.5" font-size="11" fill="#94a3b8" text-anchor="middle">in-progress; até 2026-12-18</text>
+<rect x="222.77" y="200" width="55.23" height="16" rx="8" fill="#0b1220" stroke="#94a3b8" stroke-width="1.2"/>
+<text x="250.385" y="211.5" font-size="9.5" font-weight="700" fill="#94a3b8" text-anchor="middle">Produto</text>
+<rect x="36" y="300" width="250" height="72" rx="11" fill="#1b2538" stroke="#94a3b8" stroke-width="1.6"/>
+<text x="161.0" y="331.0" font-size="13.5" font-weight="700" fill="#e2e8f0" text-anchor="middle">[E-02] Pagamento recorrente</text>
+<text x="161.0" y="349.0" font-size="11" fill="#94a3b8" text-anchor="middle">pending; até 2026-11-30</text>
+<rect x="222.77" y="292" width="55.23" height="16" rx="8" fill="#0b1220" stroke="#94a3b8" stroke-width="1.2"/>
+<text x="250.385" y="303.5" font-size="9.5" font-weight="700" fill="#94a3b8" text-anchor="middle">Produto</text>
+<rect x="36" y="392" width="250" height="72" rx="11" fill="#1b2538" stroke="#94a3b8" stroke-width="1.6"/>
+<text x="161.0" y="414.5" font-size="13.5" font-weight="700" fill="#e2e8f0" text-anchor="middle">[D-1] Requisitos do</text>
+<text x="161.0" y="431.5" font-size="13.5" font-weight="700" fill="#e2e8f0" text-anchor="middle">pagamento</text>
+<text x="161.0" y="449.5" font-size="11" fill="#94a3b8" text-anchor="middle">pending; até 2026-11-10</text>
+<rect x="222.77" y="384" width="55.23" height="16" rx="8" fill="#0b1220" stroke="#94a3b8" stroke-width="1.2"/>
+<text x="250.385" y="395.5" font-size="9.5" font-weight="700" fill="#94a3b8" text-anchor="middle">Produto</text>
+<rect x="314" y="208" width="250" height="72" rx="11" fill="#1b2538" stroke="#94a3b8" stroke-width="1.6"/>
+<text x="439.0" y="239.0" font-size="13.5" font-weight="700" fill="#e2e8f0" text-anchor="middle">[E-04] Plano família</text>
+<text x="439.0" y="257.0" font-size="11" fill="#94a3b8" text-anchor="middle">open; sem data</text>
+<rect x="500.77" y="200" width="55.23" height="16" rx="8" fill="#0b1220" stroke="#94a3b8" stroke-width="1.2"/>
+<text x="528.385" y="211.5" font-size="9.5" font-weight="700" fill="#94a3b8" text-anchor="middle">Produto</text>
+<rect x="314" y="300" width="250" height="72" rx="11" fill="#1b2538" stroke="#94a3b8" stroke-width="1.6"/>
+<text x="439.0" y="331.0" font-size="13.5" font-weight="700" fill="#e2e8f0" text-anchor="middle">[E-05] Página de indicação</text>
+<text x="439.0" y="349.0" font-size="11" fill="#94a3b8" text-anchor="middle">open; sem data</text>
+<rect x="488.99" y="292" width="67.00999999999999" height="16" rx="8" fill="#0b1220" stroke="#94a3b8" stroke-width="1.2"/>
+<text x="522.495" y="303.5" font-size="9.5" font-weight="700" fill="#94a3b8" text-anchor="middle">Marketing</text>
+<rect x="592" y="208" width="250" height="72" rx="11" fill="#1b2538" stroke="#94a3b8" stroke-width="1.6"/>
+<text x="717.0" y="239.0" font-size="13.5" font-weight="700" fill="#e2e8f0" text-anchor="middle">[E-06] Ranking entre amigos</text>
+<text x="717.0" y="257.0" font-size="11" fill="#94a3b8" text-anchor="middle">open; sem data</text>
+<rect x="778.77" y="200" width="55.23" height="16" rx="8" fill="#0b1220" stroke="#94a3b8" stroke-width="1.2"/>
+<text x="806.385" y="211.5" font-size="9.5" font-weight="700" fill="#94a3b8" text-anchor="middle">Produto</text>
+<rect x="592" y="300" width="250" height="72" rx="11" fill="#1b2538" stroke="#94a3b8" stroke-width="1.6"/>
+<text x="717.0" y="331.0" font-size="13.5" font-weight="700" fill="#e2e8f0" text-anchor="middle">[E-07] Painel de métricas</text>
+<text x="717.0" y="349.0" font-size="11" fill="#94a3b8" text-anchor="middle">open; sem data</text>
+<rect x="790.55" y="292" width="43.45" height="16" rx="8" fill="#0b1220" stroke="#94a3b8" stroke-width="1.2"/>
+<text x="812.275" y="303.5" font-size="9.5" font-weight="700" fill="#94a3b8" text-anchor="middle">Dados</text>
+<rect x="870" y="208" width="250" height="72" rx="11" fill="#1b2538" stroke="#94a3b8" stroke-width="1.6"/>
+<text x="995.0" y="230.5" font-size="13.5" font-weight="700" fill="#e2e8f0" text-anchor="middle">[E-08] Integração com</text>
+<text x="995.0" y="247.5" font-size="13.5" font-weight="700" fill="#e2e8f0" text-anchor="middle">relógio</text>
+<text x="995.0" y="265.5" font-size="11" fill="#94a3b8" text-anchor="middle">open; sem data</text>
+<rect x="1039.1" y="200" width="72.9" height="16" rx="8" fill="#0b1220" stroke="#94a3b8" stroke-width="1.2"/>
+<text x="1075.55" y="211.5" font-size="9.5" font-weight="700" fill="#94a3b8" text-anchor="middle">Engenharia</text>
+
+<rect x="36" y="489" width="12" height="12" rx="3" fill="#3a2b0a" stroke="#fbbf24" stroke-width="1.4"/>
+<text x="54" y="499" font-size="10.5" fill="#94a3b8">decisão humana</text>
+<rect x="159.79" y="489" width="12" height="12" rx="3" fill="#1b2538" stroke="#94a3b8" stroke-width="1.4"/>
+<text x="177.79" y="499" font-size="10.5" fill="#94a3b8">dado ou artefato</text>
+<text x="36" y="522" font-size="11" fill="#94a3b8">Parado além da janela da coluna vira aviso (P-04). Mais de três itens vivos em Agora vira aviso (P-23). Item em andamento fora de Agora vira aviso (P-22). Data só no que</text>
+<text x="36" y="536" font-size="11" fill="#94a3b8">foi comprometido.</text>
+</svg>

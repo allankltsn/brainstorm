@@ -4,10 +4,17 @@
     python audit_board.py --arquivo quadro.json                 # audita um export (formato no README)
     python audit_board.py --owner DONO --projeto N              # lê o quadro com o gh (precisa de gh autenticado)
     python audit_board.py ... --json                            # saída para máquinas
-    python audit_board.py --owner DONO --projeto N --aplicar    # corrige SÓ campos derivados (Etapa, Precisa de você, Gates)
+    python audit_board.py --owner DONO --projeto N --aplicar    # corrige SÓ campos derivados (Etapa, Precisa de você,
+                                                                # Gates, Natureza)
+    python audit_board.py ... --capacidade 5 --agora-max 3 --rascunhos-max 20   # limites das regras de planejamento
 
 Regras determinísticas, sem IA. Conteúdo (evidência, veredito, critério) nunca é corrigido: é cobrado do
 responsável. Código de saída: 0 sem erros, 1 com erros, 2 em falha de leitura. Só biblioteca padrão.
+
+A natureza do card vem do prefixo do título: [I-NNN] ideia, [E-NN] e [D-N] item de roteiro, [C-NN] ciclo,
+[PL-NN] ritual, [L-NN] lançamento; todo o resto é card de entrega e é auditado pelas regras K de sempre. Os cards
+de planejamento recebem as regras K neutras e as regras P de ../planning/planning_rules.py (workflow/project-planning.md).
+Sem esse arquivo o auditor continua funcionando e marca os cards de planejamento como não auditados (P-05).
 """
 from __future__ import annotations
 
@@ -18,6 +25,8 @@ import re
 import subprocess
 import sys
 import unicodedata
+from pathlib import Path
+from types import SimpleNamespace
 
 STATUS = ["open", "pending", "in-progress", "in-review", "rejected", "blocked", "completed", "accepted", "closed"]
 ETAPA = {"open": "A fazer", "pending": "A fazer", "in-progress": "Em andamento", "in-review": "Em validação",
@@ -40,11 +49,51 @@ RESUMO = ["O quê", "Por quê", "Agora", "Falta", "Precisa de você"]
 GATES = ["review", "security", "qa"]
 SIMBOLO = {"approved": "✔", "rejected": "✖", "pending": "…", "n/a": "–"}
 VAZIO = re.compile(r"^(?:<[^>]*>|pending|n/?a|none|nenhum|tbd|-|—)?$", re.I)
+# planejamento: a natureza do card vem do prefixo do título; o que não casa é card de entrega
+NATUREZAS = (("ideia", r"^\[I-\d+\]"), ("roteiro", r"^\[[ED]-\d+\]"), ("ciclo", r"^\[C-\d+\]"),
+             ("ritual", r"^\[PL-\d+\]"), ("lancamento", r"^\[L-\d+\]"))
+ROTULO = {"ideia": "Ideia", "roteiro": "Roteiro", "ciclo": "Ciclo", "ritual": "Ritual", "lancamento": "Lançamento",
+          "entrega": "Entrega"}
+DONO_PLANO = {"ideia": "product-owner", "roteiro": "product-owner", "ciclo": "principal", "ritual": "principal",
+              "lancamento": "release"}
 
 
 def chave(s: str) -> str:
     s = unicodedata.normalize("NFKD", s or "").encode("ascii", "ignore").decode()
     return re.sub(r"[^a-z0-9]", "", s.lower())
+
+
+def natureza(titulo: str) -> str:
+    """Natureza do card pelo prefixo do título; tudo o que não é de planejamento é 'entrega'."""
+    for nome, padrao in NATUREZAS:
+        if re.match(padrao, titulo or ""):
+            return nome
+    return "entrega"
+
+
+_PLANO: dict = {}
+
+
+def regras_plano():
+    """Carrega ../planning/planning_rules.py pelo caminho, uma vez. Devolve o módulo, ou None quando o arquivo não
+    existe ou não pôde ser carregado (o motivo fica em _PLANO["motivo"])."""
+    if "mod" not in _PLANO:
+        mod, motivo = None, "falta integrations/planning/planning_rules.py"
+        arq = Path(__file__).resolve().parent.parent / "planning" / "planning_rules.py"
+        if arq.is_file():
+            import importlib.util
+            antes = sys.dont_write_bytecode
+            sys.dont_write_bytecode = True  # não deixa __pycache__ ao lado das regras
+            try:
+                spec = importlib.util.spec_from_file_location("planning_rules", arq)
+                mod = importlib.util.module_from_spec(spec)
+                spec.loader.exec_module(mod)
+            except Exception as e:  # regras ilegíveis: o quadro de entrega ainda é auditado
+                mod, motivo = None, f"planning_rules.py não pôde ser carregado ({type(e).__name__}: {e})"
+            finally:
+                sys.dont_write_bytecode = antes
+        _PLANO.update(mod=mod, motivo=motivo)
+    return _PLANO["mod"]
 
 
 def secoes(corpo: str) -> dict[str, str]:
@@ -109,7 +158,7 @@ def campo_gates(gates: dict) -> str:
 def eventos_status(card: dict) -> list[dict]:
     """Linhas 'LOG STATUS | UTC | instância | id | de -> para | evidência' dos comentários."""
     evs = []
-    for texto in card.get("log", []):
+    for texto in card.get("log") or []:
         for linha in str(texto).split("\n"):
             p = [x.strip() for x in linha.split("|")]
             if len(p) >= 5 and p[0].upper() == "LOG STATUS":
@@ -130,9 +179,13 @@ class Achado(dict):
     pass
 
 
-def auditar(cards: list[dict], agora: dt.datetime, wip: int = 2) -> tuple[list[Achado], list[dict]]:
-    """Devolve (achados, correções mecânicas)."""
+def auditar(cards: list[dict], agora: dt.datetime, wip: int = 2, plano: dict | None = None) -> tuple[list[Achado], list[dict]]:
+    """Devolve (achados, correções mecânicas). `plano` leva as opções do planejamento (rascunhos, capacidade,
+    agora_max, rascunhos_max); sem ele valem os padrões de planning_rules.py."""
     achados, correcoes = [], []
+    opc = dict(plano or {})
+    mod = regras_plano()
+    k = SimpleNamespace(**{n: v for n, v in globals().items() if not n.startswith("__")})
 
     def add(card, regra, sev, dono, msg):
         achados.append(Achado(regra=regra, severidade=sev, responsavel=dono, card=card.get("ref", "?"),
@@ -151,6 +204,10 @@ def auditar(cards: list[dict], agora: dt.datetime, wip: int = 2) -> tuple[list[A
             continue
         if not re.match(r"^\[(?:[A-Z]{1,3}-\d+|task-\d+[a-z0-9-]*|bug-\d+|spike-\d+)\]\s+\S", c.get("title", "")):
             add(c, "K-02", "erro", "product-owner", "título fora do formato '[S-014] Título curto'")
+        nat = natureza(c.get("title", ""))
+        entrega = nat == "entrega"
+        if not entrega:
+            dono_entrega = DONO_PLANO[nat]
 
         # campos derivados: correção mecânica
         for nome, atual, certo, regra in (
@@ -161,7 +218,7 @@ def auditar(cards: list[dict], agora: dt.datetime, wip: int = 2) -> tuple[list[A
                 correcoes.append({"card": ref, "item_id": c.get("item_id"), "campo": nome, "valor": certo})
         gates = tabela_gates(s.get("gates", ""))
         certo = campo_gates(gates)
-        if st not in ("open", "pending") and (c.get("gates") or "").strip() != certo:
+        if entrega and st not in ("open", "pending") and (c.get("gates") or "").strip() != certo:
             add(c, "K-05", "aviso", "scrum-master", f"campo Gates é '{c.get('gates') or 'vazio'}', a tabela diz '{certo}' (correção mecânica)")
             correcoes.append({"card": ref, "item_id": c.get("item_id"), "campo": "Gates", "valor": certo})
 
@@ -169,8 +226,10 @@ def auditar(cards: list[dict], agora: dt.datetime, wip: int = 2) -> tuple[list[A
         resumo = s.get("resumo", "")
         faltam = [r for r in RESUMO if not re.search(rf"\*\*{re.escape(r)}:?\*\*:?\s*\S", resumo)
                   or not preenchido(re.search(rf"\*\*{re.escape(r)}:?\*\*:?(.*)", resumo).group(1))]
-        if faltam:
-            add(c, "K-06", "erro", dono_entrega if st not in ("open", "pending") else "product-owner",
+        if nat == "ideia" and st in ("open", "closed"):
+            faltam = []  # capturar ou encerrar uma ideia custa só o título
+        elif faltam:
+            add(c, "K-06", "erro", dono_entrega if not entrega or st not in ("open", "pending") else "product-owner",
                 "Resumo sem: " + ", ".join(faltam))
         elif len([l for l in resumo.split("\n") if l.strip()]) > 7:
             add(c, "K-06", "aviso", dono_entrega, "Resumo longo demais: mantenha cinco linhas curtas")
@@ -179,7 +238,7 @@ def auditar(cards: list[dict], agora: dt.datetime, wip: int = 2) -> tuple[list[A
             add(c, "K-07", "erro", dono_entrega, f"o Resumo diz 'Precisa de você: {m.group(1)}', mas o Status é {st}")
 
         # entrada: Definition of Ready
-        if st != "open":
+        if entrega and st != "open":
             feitas, total = caixas(s.get("definitionofready", ""))
             if total == 0 or feitas < total:
                 add(c, "K-08", "erro", "product-owner", f"saiu de open com Definition of Ready incompleta ({feitas}/{total})")
@@ -189,24 +248,26 @@ def auditar(cards: list[dict], agora: dt.datetime, wip: int = 2) -> tuple[list[A
                 add(c, "K-10", "erro", "product-owner", "seção Scope vazia (caminhos de escrita, exclusões, snapshot)")
 
         # execução
-        if st in ("in-progress", "in-review", "rejected") and not agente:
+        if entrega and st in ("in-progress", "in-review", "rejected") and not agente:
             add(c, "K-11", "erro", "principal", f"{st} sem o campo Agent preenchido")
-        if st in ("in-progress", "in-review") and not staffing_ok(s.get("staffing", "")):
+        if entrega and st in ("in-progress", "in-review") and not staffing_ok(s.get("staffing", "")):
             add(c, "K-12", "erro", "principal", "seção Staffing vazia (função, fonte, agente e tier)")
-        if st in ("in-review", "completed", "accepted") and not preenchido(s.get("evidence", "")):
+        if entrega and st in ("in-review", "completed", "accepted") and not preenchido(s.get("evidence", "")):
             add(c, "K-13", "erro", dono_entrega, f"{st} sem evidência registrada")
-        if st == "rejected" and not re.search(r"\b[A-Z]{1,5}-\d+\b", s.get("findings", "")):
+        if entrega and st == "rejected" and not re.search(r"\b[A-Z]{1,5}-\d+\b", s.get("findings", "")):
             add(c, "K-14", "erro", "validador", "rejected sem IDs de achados na seção Findings")
         if st == "blocked":
             b = s.get("blocked", "")
             faltam = [n for n, p in (("motivo", r"Reason:\s*(.+?)(?:\||$)"), ("quem destrava", r"Unblocks:\s*(.+?)(?:\||$)"),
                                      ("status anterior", r"Prior status:\s*(.+?)(?:\||$)"))
                       if not (re.search(p, b, re.M) and preenchido(re.search(p, b, re.M).group(1)))]
+            if not entrega and "status anterior" in faltam and re.search(r"Prior status:\s*pending\s*(?:\||$)", b, re.M):
+                faltam.remove("status anterior")  # 'pending' também é um estado; nos cards de entrega nada muda
             if faltam:
                 add(c, "K-15", "erro", dono_entrega, "blocked sem: " + ", ".join(faltam))
 
         # saída: gates e Definition of Done
-        if st in ("completed", "accepted"):
+        if entrega and st in ("completed", "accepted"):
             exigidos = GATES + (["privacy"] if re.search(r"Personal data:\s*yes", s.get("scope", ""), re.I) else [])
             ruins = [g for g in exigidos if gates.get(g, {}).get("veredito") != "approved"]
             if ruins:
@@ -225,7 +286,9 @@ def auditar(cards: list[dict], agora: dt.datetime, wip: int = 2) -> tuple[list[A
 
         # diário e transições
         evs = eventos_status(c)
-        if st != "open" and not evs:
+        if "log" in c and c["log"] is None:
+            pass  # comentários não lidos (ao vivo, card closed): o diário não é auditado, e o relatório diz quantos
+        elif st != "open" and not evs:
             add(c, "K-21", "erro", dono_entrega, "nenhum 'LOG STATUS' nos comentários: as mudanças de status não foram registradas")
         elif evs:
             if evs[-1]["para"] != st:
@@ -238,6 +301,18 @@ def auditar(cards: list[dict], agora: dt.datetime, wip: int = 2) -> tuple[list[A
                 add(c, "K-23", "erro", "principal", f"completed movido por '{ult['instancia']}': só o principal move para completed")
             if ult["para"] == "accepted" and not re.match(r"(?i)^(human|humano|user|usuario|usuário)", ult["instancia"]):
                 add(c, "K-23", "erro", "principal", f"accepted movido por '{ult['instancia']}': o aceite é humano")
+
+        # planejamento: Natureza é derivada do título; as regras P ficam em ../planning/planning_rules.py
+        if "natureza" in c and chave(c.get("natureza") or "") != chave(ROTULO[nat]):
+            add(c, "P-02", "aviso", "scrum-master",
+                f"campo Natureza é '{c.get('natureza') or 'vazio'}', deveria ser '{ROTULO[nat]}' (correção mecânica)")
+            correcoes.append({"card": ref, "item_id": c.get("item_id"), "campo": "Natureza", "valor": ROTULO[nat]})
+        if mod:
+            mod.auditar_card(k, c, nat, st, s, evs, add, agora, opc)
+        elif not entrega:
+            add(c, "P-05", "aviso", "scrum-master", f"card de planejamento não auditado: {_PLANO['motivo']}")
+        if not entrega:
+            continue  # K-24 e K-25 valem só para cards de entrega
 
         # parado
         t = hora(c.get("updated_at"))
@@ -253,6 +328,8 @@ def auditar(cards: list[dict], agora: dt.datetime, wip: int = 2) -> tuple[list[A
         if len(refs) > wip:
             achados.append(Achado(regra="K-25", severidade="aviso", responsavel="principal", card=", ".join(refs), titulo="",
                                   mensagem=f"{len(refs)} cards em andamento em {repo} (limite {wip}): confira se os escopos de escrita são disjuntos"))
+    if mod:
+        mod.auditar_quadro(k, cards, add, agora, opc)
     return achados, correcoes
 
 
@@ -266,24 +343,36 @@ def gh(*args) -> str:
 
 def ler_gh(owner: str, numero: str, limite: int):
     proj = json.loads(gh("project", "view", numero, "--owner", owner, "--format", "json"))
-    campos = json.loads(gh("project", "field-list", numero, "--owner", owner, "--format", "json"))["fields"]
+    # o padrão do gh são 30 campos; com os do planejamento um Project passa perto disso
+    campos = json.loads(gh("project", "field-list", numero, "--owner", owner, "--format", "json", "--limit", "100"))["fields"]
     itens = json.loads(gh("project", "item-list", numero, "--owner", owner, "--format", "json", "--limit", str(limite)))["items"]
-    cards = []
+    por_nome = {chave(f["name"]): f for f in campos}
+    cards, rascunhos = [], []
     for it in itens:
         cont = it.get("content") or {}
+        if cont.get("type") == "DraftIssue":  # rascunho: não é card, mas é contado (caixa de entrada do humano)
+            rascunhos.append({"item_id": it.get("id"), "title": cont.get("title") or it.get("title", "")})
+            continue
         if cont.get("type") not in (None, "Issue") or not cont.get("number"):
             continue
         v = {chave(k): val for k, val in it.items() if isinstance(val, (str, int, float))}
         card = {"item_id": it.get("id"), "repo": cont.get("repository", ""), "number": cont.get("number"),
                 "title": cont.get("title") or it.get("title", ""), "body": cont.get("body", ""),
                 "status": v.get("status", ""), "etapa": v.get("etapa", ""), "precisa": v.get("precisadevoce", ""),
-                "agent": v.get("agent", ""), "gates": v.get("gates", ""), "log": [], "updated_at": None}
+                "agent": v.get("agent", ""), "gates": v.get("gates", ""), "log": None, "updated_at": None}
+        # campos opcionais: só entram no card quando o Project tem o campo (a regra é ligada pela presença da chave)
+        for nome, campo in (("natureza", "natureza"), ("horizonte", "horizonte"), ("area", "area"), ("inicio", "inicio"),
+                            ("due", "duedate"), ("priority", "priority"), ("type", "type")):
+            if campo in por_nome:
+                card[nome] = str(v.get(campo, "") or "")
+        if isinstance(it.get("labels"), list):
+            card["labels"] = [str(x) for x in it["labels"]]
         if card["status"] != "closed" and card["repo"]:
             extra = json.loads(gh("issue", "view", str(card["number"]), "--repo", card["repo"], "--json", "comments,updatedAt"))
             card["log"] = [c.get("body", "") for c in extra.get("comments", [])]
             card["updated_at"] = extra.get("updatedAt")
         cards.append(card)
-    return cards, {"id": proj.get("id"), "campos": {chave(f["name"]): f for f in campos}}
+    return cards, {"id": proj.get("id"), "campos": por_nome, "rascunhos": rascunhos}
 
 
 def aplicar(correcoes: list[dict], meta: dict) -> list[str]:
@@ -307,12 +396,37 @@ def aplicar(correcoes: list[dict], meta: dict) -> list[str]:
     return feitos
 
 
-def relatorio(cards, achados, correcoes) -> str:
+def contagem(cards, rascunhos=None) -> dict:
+    """Números do planejamento para o relatório e o --json: cards por natureza, rascunhos e diários não lidos.
+    `rascunhos` é a lista de rascunhos, a quantidade, ou um dicionário com a chave 'rascunhos'."""
+    if isinstance(rascunhos, dict):
+        rascunhos = rascunhos.get("rascunhos")
+    if not isinstance(rascunhos, int):
+        rascunhos = len(rascunhos or [])
+    por = {nome: 0 for nome, _ in NATUREZAS}
+    for c in cards:
+        nat = natureza(c.get("title", ""))
+        if nat in por:
+            por[nat] += 1
+    return {"planejamento": por, "rascunhos": rascunhos,
+            "diario_nao_lido": sum(1 for c in cards if "log" in c and c["log"] is None)}
+
+
+def relatorio(cards, achados, correcoes, extra=None) -> str:
+    """`extra` leva os rascunhos (itens sem issue), que só são contados: a lista, a quantidade ou {'rascunhos': ...}."""
     erros = [a for a in achados if a["severidade"] == "erro"]
     linhas = [f"Quadro auditado: {len(cards)} cards, {len(erros)} erro(s), {len(achados) - len(erros)} aviso(s), "
               f"{len(correcoes)} correção(ões) mecânica(s) possível(is)."]
+    n = contagem(cards, extra)
+    por = n["planejamento"]
+    if any(por.values()) or n["rascunhos"]:
+        linhas.append(f"Planejamento: {por['ideia']} ideia(s), {por['roteiro']} item(ns) de roteiro, {por['ciclo']} ciclo(s), "
+                      f"{por['ritual']} ritual(is), {por['lancamento']} lançamento(s); "
+                      f"{n['rascunhos']} rascunho(s) na caixa de entrada (não são cards).")
+    if n["diario_nao_lido"]:
+        linhas.append(f"Diário não lido em {n['diario_nao_lido']} card(s) fechado(s): transições não auditadas.")
     if not achados:
-        return linhas[0] + "\nNenhuma pendência."
+        return "\n".join(linhas) + "\nNenhuma pendência."
     por_dono: dict[str, list] = {}
     for a in achados:
         por_dono.setdefault(a["responsavel"], []).append(a)
@@ -331,24 +445,30 @@ def main(argv=None) -> int:
     ap.add_argument("--projeto", help="número do Project")
     ap.add_argument("--limite", type=int, default=500)
     ap.add_argument("--wip", type=int, default=2, help="cards em andamento por repositório antes do aviso")
+    ap.add_argument("--capacidade", type=int, default=5, help="cards que o humano aceita por ciclo antes do aviso (P-32)")
+    ap.add_argument("--agora-max", type=int, default=3, help="itens de roteiro vivos no horizonte Agora antes do aviso (P-23)")
+    ap.add_argument("--rascunhos-max", type=int, default=20, help="rascunhos na caixa de entrada antes do aviso (P-03)")
     ap.add_argument("--agora", help="data e hora de referência em ISO (padrão: agora, UTC)")
     ap.add_argument("--json", action="store_true")
     ap.add_argument("--aplicar", action="store_true", help="aplica as correções mecânicas (só com --owner e --projeto)")
     a = ap.parse_args(argv)
     agora = hora(a.agora) or dt.datetime.now(dt.timezone.utc)
-    meta = None
+    meta, rascunhos = None, []
     try:
         if a.arquivo:
             dados = json.load(open(a.arquivo, encoding="utf-8"))
             cards = dados["cards"] if isinstance(dados, dict) else dados
+            rascunhos = (dados.get("rascunhos") if isinstance(dados, dict) else None) or []
         elif a.owner and a.projeto:
             cards, meta = ler_gh(a.owner, a.projeto, a.limite)
+            rascunhos = meta.get("rascunhos") or []
         else:
             ap.error("informe --arquivo ou --owner e --projeto")
     except Exception as e:
         print(f"erro: não foi possível ler o quadro: {e}", file=sys.stderr)
         return 2
-    achados, correcoes = auditar(cards, agora, a.wip)
+    achados, correcoes = auditar(cards, agora, a.wip, plano={"rascunhos": rascunhos, "capacidade": a.capacidade,
+                                                             "agora_max": a.agora_max, "rascunhos_max": a.rascunhos_max})
     feitos = []
     if a.aplicar:
         if not meta:
@@ -356,10 +476,10 @@ def main(argv=None) -> int:
             return 2
         feitos = aplicar(correcoes, meta)
     if a.json:
-        print(json.dumps({"cards": len(cards), "achados": achados, "correcoes": correcoes, "aplicado": feitos},
-                         ensure_ascii=False, indent=2))
+        print(json.dumps({"cards": len(cards), "achados": achados, "correcoes": correcoes, "aplicado": feitos,
+                          **contagem(cards, rascunhos)}, ensure_ascii=False, indent=2))
     else:
-        print(relatorio(cards, achados, correcoes))
+        print(relatorio(cards, achados, correcoes, rascunhos))
         for f in feitos:
             print(f)
     return 1 if any(x["severidade"] == "erro" for x in achados) else 0

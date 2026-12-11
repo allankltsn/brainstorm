@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="819" height="642" viewBox="0 0 819 642" role="img" aria-label="Resumo do planejamento sobre o quadro de exemplo (cards fictícios; trecho da saída real)">
+<title>Resumo do planejamento sobre o quadro de exemplo (cards fictícios; trecho da saída real)</title>
+<rect width="819" height="642" rx="12" fill="#0b1220"/>
+<rect width="819" height="38" rx="12" fill="#16223a"/><rect y="26" width="819" height="12" fill="#16223a"/>
+<circle cx="20" cy="19" r="5.5" fill="#f87171"/><circle cx="38" cy="19" r="5.5" fill="#fbbf24"/><circle cx="56" cy="19" r="5.5" fill="#4ade80"/>
+<text x="409.5" y="23.5" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#94a3b8" text-anchor="middle">Resumo do planejamento sobre o quadro de exemplo (cards fictícios; trecho da saída real)</text>
+<text x="22" y="62" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="12.5" fill="#e2e8f0" font-weight="700" xml:space="preserve">$ python plan_digest.py --arquivo example-planning.json --agora 2026-11-16T00:00:00Z</text>
+<text x="22" y="81" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="12.5" fill="#cbd5e1" xml:space="preserve"># Resumo do planejamento em 2026-11-16</text>
+<text x="22" y="100" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="12.5" fill="#cbd5e1" xml:space="preserve"></text>
+<text x="22" y="119" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="12.5" fill="#cbd5e1" xml:space="preserve">16 cards: 5 ideia(s), 4 item(ns) de roteiro, 2 ciclo(s), 1 ritual(is), 2 lançamento(s) e 2 de entrega;</text>
+<text x="22" y="138" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="12.5" fill="#cbd5e1" xml:space="preserve">    2 rascunho(s) na caixa de entrada.</text>
+<text x="22" y="157" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="12.5" fill="#cbd5e1" xml:space="preserve"></text>
+<text x="22" y="176" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="12.5" fill="#fbbf24" xml:space="preserve">## Precisa de você</text>
+<text x="22" y="195" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="12.5" fill="#cbd5e1" xml:space="preserve">3 card(s) esperando você (completed ou blocked), do mais antigo para o mais novo:</text>
+<text x="22" y="214" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="12.5" fill="#cbd5e1" xml:space="preserve">- exemplo/hub#51 [C-06] Ciclo de 02 a 08 de novembro: completed desde 2026-11-10 (há 5 dia(s));</text>
+<text x="22" y="233" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="12.5" fill="#cbd5e1" xml:space="preserve">    pede: responder as decisões da tabela em um comentário; 1 decisão(ões) sem a sua resposta</text>
+<text x="22" y="252" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="12.5" fill="#cbd5e1" xml:space="preserve">- exemplo/hub#43 [E-02] Pagamento recorrente: completed desde 2026-11-13 (há 2 dia(s));</text>
+<text x="22" y="271" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="12.5" fill="#cbd5e1" xml:space="preserve">    pede: aceitar o resultado</text>
+<text x="22" y="290" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="12.5" fill="#cbd5e1" xml:space="preserve">- exemplo/hub#61 [L-02] Versão 1.3 com lembrete por push: completed desde 2026-11-15</text>
+<text x="22" y="309" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="12.5" fill="#cbd5e1" xml:space="preserve">    (há menos de 1 dia); pede: decidir se a versão sai (go ou no-go)</text>
+<text x="22" y="328" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="12.5" fill="#64748b" xml:space="preserve">  ...</text>
+<text x="22" y="347" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="12.5" fill="#cbd5e1" xml:space="preserve"></text>
+<text x="22" y="366" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="12.5" fill="#fbbf24" xml:space="preserve">## Ciclo</text>
+<text x="22" y="385" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="12.5" fill="#cbd5e1" xml:space="preserve">- Atual: exemplo/hub#50 [C-07] Ciclo de 09 a 15 de novembro (in-progress)</text>
+<text x="22" y="404" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="12.5" fill="#cbd5e1" xml:space="preserve">- Período: 2026-11-09 a 2026-11-15, terminou há 1 dia(s)</text>
+<text x="22" y="423" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="12.5" fill="#cbd5e1" xml:space="preserve">- Objetivo: As duas histórias de lembrete aceitas.</text>
+<text x="22" y="442" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="12.5" fill="#cbd5e1" xml:space="preserve">- Compromisso: 1 de 2 card(s) aceito(s)</text>
+<text x="22" y="461" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="12.5" fill="#cbd5e1" xml:space="preserve">  - exemplo/hub#41 [S-041] Lembrete por push: accepted</text>
+<text x="22" y="480" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="12.5" fill="#cbd5e1" xml:space="preserve">  - exemplo/hub#42 [S-042] Lembrete por mensagem: in-progress</text>
+<text x="22" y="499" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="12.5" fill="#64748b" xml:space="preserve">  ...</text>
+<text x="22" y="518" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="12.5" fill="#cbd5e1" xml:space="preserve"></text>
+<text x="22" y="537" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="12.5" fill="#fbbf24" xml:space="preserve">## Fluxo</text>
+<text x="22" y="556" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="12.5" fill="#cbd5e1" xml:space="preserve">Período: 2026-11-09 a 2026-11-15 (Period do ciclo exemplo/hub#50).</text>
+<text x="22" y="575" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="12.5" fill="#cbd5e1" xml:space="preserve">- Aceitos (-&gt; accepted): 1 (exemplo/hub#41)</text>
+<text x="22" y="594" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="12.5" fill="#cbd5e1" xml:space="preserve">- Rodadas de retrabalho (-&gt; rejected): 0</text>
+<text x="22" y="613" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="12.5" fill="#64748b" xml:space="preserve">  ... (trecho; o resumo completo tem oito seções)</text>
+</svg>

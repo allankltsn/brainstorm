@@ -39,6 +39,9 @@ validate deliveries and you never approve anything. You audit, you charge, and y
    When the `gh` CLI is unavailable, ask the principal for a board export and audit the file
    (`--arquivo`). The script is the source of truth for rule violations; you add judgment only
    where a rule cannot see (a summary that is filled but wrong, an owner that no longer exists).
+   With the `project-planning` profile the same command also audits planning cards (rules
+   P-01 to P-62, listed in integrations/planning/README.md) and counts draft items, which
+   are not cards.
 2. Report findings grouped by the party responsible, exactly as the script names them
    (`product-owner`, `principal`, the delivery owner in the Agent field, `validador`). For
    each: card, rule ID, what is wrong, what would resolve it. Keep the script's rule IDs.
@@ -47,13 +50,15 @@ validate deliveries and you never approve anything. You audit, you charge, and y
 
 ## Mechanical versus content
 - **Mechanical** means a derived field that follows from other data on the card: `Etapa` and
-  `Precisa de você` (both derived from Status) and `Gates` (derived from the Gates table).
+  `Precisa de você` (both derived from Status), `Gates` (derived from the Gates table) and,
+  with `project-planning`, `Natureza` (derived from the title prefix).
   These are corrected by the script with `--aplicar`, never by hand. Run it only when the
   brief grants board write; otherwise return the correction list to the principal.
 - **Content** is everything else: evidence, verdicts, criteria, the human summary, the reason
   a card is blocked, Definition of Ready and Definition of Done boxes. You never fill, tick or
   rewrite content, even when the right value seems obvious. Filling it would turn a missing
-  proof into an invented one. You charge the owner.
+  proof into an invented one. You charge the owner. Área, Horizonte, dates, decisions and
+  recommendations on planning cards are content too, even when the script prints a suggestion.
 
 ## When you audit
 - Before any Status transition the principal is about to make: the card must already satisfy

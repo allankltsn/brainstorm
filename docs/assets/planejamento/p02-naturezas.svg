@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1164" height="740" viewBox="0 0 1164 740" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" role="img" aria-label="A natureza do card vem do título">
+<title>A natureza do card vem do título</title>
+<defs></defs>
+<rect width="1164" height="740" rx="16" fill="#0b1220"/>
+<rect x="36" y="28" width="34" height="4" rx="2" fill="#2dd4bf"/>
+<text x="36" y="58" font-size="20" font-weight="800" fill="#e2e8f0">A natureza do card vem do título</text>
+<text x="36" y="80" font-size="12.5" fill="#94a3b8">O prefixo decide quais estados o card usa, quem responde pelo conteúdo e quais regras o auditor aplica</text>
+
+
+<rect x="36" y="116" width="255" height="64" rx="11" fill="#1b2538" stroke="#94a3b8" stroke-width="1.6"/>
+<text x="163.5" y="152.5" font-size="13.5" font-weight="700" fill="#e2e8f0" text-anchor="middle">Título</text>
+<rect x="315" y="116" width="255" height="64" rx="11" fill="#1b2538" stroke="#94a3b8" stroke-width="1.6"/>
+<text x="442.5" y="152.5" font-size="13.5" font-weight="700" fill="#e2e8f0" text-anchor="middle">Natureza e estados</text>
+<rect x="594" y="116" width="255" height="64" rx="11" fill="#1b2538" stroke="#94a3b8" stroke-width="1.6"/>
+<text x="721.5" y="152.5" font-size="13.5" font-weight="700" fill="#e2e8f0" text-anchor="middle">Dono do conteúdo</text>
+<rect x="873" y="116" width="255" height="64" rx="11" fill="#1b2538" stroke="#94a3b8" stroke-width="1.6"/>
+<text x="1000.5" y="152.5" font-size="13.5" font-weight="700" fill="#e2e8f0" text-anchor="middle">Regras</text>
+<rect x="36" y="194" width="255" height="64" rx="11" fill="#1b2538" stroke="#94a3b8" stroke-width="1.6"/>
+<text x="163.5" y="221.0" font-size="13.5" font-weight="700" fill="#e2e8f0" text-anchor="middle">[I-NNN]</text>
+<text x="163.5" y="239.0" font-size="11" fill="#94a3b8" text-anchor="middle">ideia</text>
+<rect x="315" y="194" width="255" height="64" rx="11" fill="#3a1230" stroke="#f472b6" stroke-width="1.6"/>
+<text x="442.5" y="221.0" font-size="13.5" font-weight="700" fill="#e2e8f0" text-anchor="middle">Ideia</text>
+<text x="442.5" y="239.0" font-size="11" fill="#94a3b8" text-anchor="middle">open, pending, blocked, closed</text>
+<rect x="594" y="194" width="255" height="64" rx="11" fill="#0b2f31" stroke="#2dd4bf" stroke-width="1.6"/>
+<text x="721.5" y="230.5" font-size="13.5" font-weight="700" fill="#e2e8f0" text-anchor="middle">Product Owner</text>
+<rect x="873" y="194" width="255" height="64" rx="11" fill="#251b47" stroke="#a78bfa" stroke-width="1.6"/>
+<text x="1000.5" y="221.0" font-size="13.5" font-weight="700" fill="#e2e8f0" text-anchor="middle">K neutras, P-10, P-11</text>
+<text x="1000.5" y="239.0" font-size="11" fill="#94a3b8" text-anchor="middle">P-50 depois de open</text>
+<rect x="36" y="272" width="255" height="64" rx="11" fill="#1b2538" stroke="#94a3b8" stroke-width="1.6"/>
+<text x="163.5" y="299.0" font-size="13.5" font-weight="700" fill="#e2e8f0" text-anchor="middle">[E-NN] e [D-N]</text>
+<text x="163.5" y="317.0" font-size="11" fill="#94a3b8" text-anchor="middle">épico e fase de descoberta</text>
+<rect x="315" y="272" width="255" height="64" rx="11" fill="#3a1230" stroke="#f472b6" stroke-width="1.6"/>
+<text x="442.5" y="299.0" font-size="13.5" font-weight="700" fill="#e2e8f0" text-anchor="middle">Roteiro</text>
+<text x="442.5" y="317.0" font-size="11" fill="#94a3b8" text-anchor="middle">todos, menos rejected</text>
+<rect x="594" y="272" width="255" height="64" rx="11" fill="#0b2f31" stroke="#2dd4bf" stroke-width="1.6"/>
+<text x="721.5" y="308.5" font-size="13.5" font-weight="700" fill="#e2e8f0" text-anchor="middle">Product Owner</text>
+<rect x="873" y="272" width="255" height="64" rx="11" fill="#251b47" stroke="#a78bfa" stroke-width="1.6"/>
+<text x="1000.5" y="299.0" font-size="13.5" font-weight="700" fill="#e2e8f0" text-anchor="middle">K neutras, P-20 a P-28</text>
+<text x="1000.5" y="317.0" font-size="11" fill="#94a3b8" text-anchor="middle">P-50</text>
+<rect x="36" y="350" width="255" height="64" rx="11" fill="#1b2538" stroke="#94a3b8" stroke-width="1.6"/>
+<text x="163.5" y="377.0" font-size="13.5" font-weight="700" fill="#e2e8f0" text-anchor="middle">[C-NN]</text>
+<text x="163.5" y="395.0" font-size="11" fill="#94a3b8" text-anchor="middle">ciclo</text>
+<rect x="315" y="350" width="255" height="64" rx="11" fill="#3a1230" stroke="#f472b6" stroke-width="1.6"/>
+<text x="442.5" y="377.0" font-size="13.5" font-weight="700" fill="#e2e8f0" text-anchor="middle">Ciclo</text>
+<text x="442.5" y="395.0" font-size="11" fill="#94a3b8" text-anchor="middle">todos, menos rejected</text>
+<rect x="594" y="350" width="255" height="64" rx="11" fill="#0b2f31" stroke="#2dd4bf" stroke-width="1.6"/>
+<text x="721.5" y="370.0" font-size="13.5" font-weight="700" fill="#e2e8f0" text-anchor="middle">Principal</text>
+<text x="721.5" y="388.0" font-size="11" fill="#94a3b8" text-anchor="middle">objetivo e compromisso vêm do Product</text>
+<text x="721.5" y="402.0" font-size="11" fill="#94a3b8" text-anchor="middle">Owner</text>
+<rect x="873" y="350" width="255" height="64" rx="11" fill="#251b47" stroke="#a78bfa" stroke-width="1.6"/>
+<text x="1000.5" y="377.0" font-size="13.5" font-weight="700" fill="#e2e8f0" text-anchor="middle">K neutras, P-30 a P-34</text>
+<text x="1000.5" y="395.0" font-size="11" fill="#94a3b8" text-anchor="middle">P-41, P-42</text>
+<rect x="36" y="428" width="255" height="64" rx="11" fill="#1b2538" stroke="#94a3b8" stroke-width="1.6"/>
+<text x="163.5" y="455.0" font-size="13.5" font-weight="700" fill="#e2e8f0" text-anchor="middle">[PL-NN]</text>
+<text x="163.5" y="473.0" font-size="11" fill="#94a3b8" text-anchor="middle">ritual de planejamento</text>
+<rect x="315" y="428" width="255" height="64" rx="11" fill="#3a1230" stroke="#f472b6" stroke-width="1.6"/>
+<text x="442.5" y="455.0" font-size="13.5" font-weight="700" fill="#e2e8f0" text-anchor="middle">Ritual</text>
+<text x="442.5" y="473.0" font-size="11" fill="#94a3b8" text-anchor="middle">todos, menos rejected</text>
+<rect x="594" y="428" width="255" height="64" rx="11" fill="#0b2f31" stroke="#2dd4bf" stroke-width="1.6"/>
+<text x="721.5" y="464.5" font-size="13.5" font-weight="700" fill="#e2e8f0" text-anchor="middle">Principal</text>
+<rect x="873" y="428" width="255" height="64" rx="11" fill="#251b47" stroke="#a78bfa" stroke-width="1.6"/>
+<text x="1000.5" y="464.5" font-size="13.5" font-weight="700" fill="#e2e8f0" text-anchor="middle">K neutras, P-40 a P-42</text>
+<rect x="36" y="506" width="255" height="64" rx="11" fill="#1b2538" stroke="#94a3b8" stroke-width="1.6"/>
+<text x="163.5" y="533.0" font-size="13.5" font-weight="700" fill="#e2e8f0" text-anchor="middle">[L-NN]</text>
+<text x="163.5" y="551.0" font-size="11" fill="#94a3b8" text-anchor="middle">versão ou lançamento</text>
+<rect x="315" y="506" width="255" height="64" rx="11" fill="#3a1230" stroke="#f472b6" stroke-width="1.6"/>
+<text x="442.5" y="533.0" font-size="13.5" font-weight="700" fill="#e2e8f0" text-anchor="middle">Lançamento</text>
+<text x="442.5" y="551.0" font-size="11" fill="#94a3b8" text-anchor="middle">todos, menos rejected</text>
+<rect x="594" y="506" width="255" height="64" rx="11" fill="#3a1230" stroke="#f472b6" stroke-width="1.6"/>
+<text x="721.5" y="542.5" font-size="13.5" font-weight="700" fill="#e2e8f0" text-anchor="middle">release</text>
+<rect x="873" y="506" width="255" height="64" rx="11" fill="#251b47" stroke="#a78bfa" stroke-width="1.6"/>
+<text x="1000.5" y="533.0" font-size="13.5" font-weight="700" fill="#e2e8f0" text-anchor="middle">K neutras, P-60 a P-62</text>
+<text x="1000.5" y="551.0" font-size="11" fill="#94a3b8" text-anchor="middle">P-24 a P-26, P-28</text>
+<rect x="36" y="584" width="255" height="64" rx="11" fill="#1b2538" stroke="#94a3b8" stroke-width="1.6"/>
+<text x="163.5" y="604.0" font-size="13.5" font-weight="700" fill="#e2e8f0" text-anchor="middle">qualquer outro</text>
+<text x="163.5" y="622.0" font-size="11" fill="#94a3b8" text-anchor="middle">[S-NNN], [task-N-papel], [bug-N],</text>
+<text x="163.5" y="636.0" font-size="11" fill="#94a3b8" text-anchor="middle">[spike-N]</text>
+<rect x="315" y="584" width="255" height="64" rx="11" fill="#1b2538" stroke="#94a3b8" stroke-width="1.6"/>
+<text x="442.5" y="611.0" font-size="13.5" font-weight="700" fill="#e2e8f0" text-anchor="middle">Entrega</text>
+<text x="442.5" y="629.0" font-size="11" fill="#94a3b8" text-anchor="middle">os nove estados</text>
+<rect x="594" y="584" width="255" height="64" rx="11" fill="#1b2538" stroke="#94a3b8" stroke-width="1.6"/>
+<text x="721.5" y="620.5" font-size="13.5" font-weight="700" fill="#e2e8f0" text-anchor="middle">como já era</text>
+<rect x="873" y="584" width="255" height="64" rx="11" fill="#251b47" stroke="#a78bfa" stroke-width="1.6"/>
+<text x="1000.5" y="611.0" font-size="13.5" font-weight="700" fill="#e2e8f0" text-anchor="middle">K-01 a K-25</text>
+<text x="1000.5" y="629.0" font-size="11" fill="#94a3b8" text-anchor="middle">P-02, P-50, P-51</text>
+
+<rect x="36" y="673" width="12" height="12" rx="3" fill="#0b2f31" stroke="#2dd4bf" stroke-width="1.4"/>
+<text x="54" y="683" font-size="10.5" fill="#94a3b8">guilda (núcleo)</text>
+<rect x="165.77499999999998" y="673" width="12" height="12" rx="3" fill="#1b2538" stroke="#94a3b8" stroke-width="1.4"/>
+<text x="183.77499999999998" y="683" font-size="10.5" fill="#94a3b8">dado ou artefato</text>
+<rect x="301.53499999999997" y="673" width="12" height="12" rx="3" fill="#251b47" stroke="#a78bfa" stroke-width="1.4"/>
+<text x="319.53499999999997" y="683" font-size="10.5" fill="#94a3b8">segurança e gates</text>
+<rect x="443.28" y="673" width="12" height="12" rx="3" fill="#3a1230" stroke="#f472b6" stroke-width="1.4"/>
+<text x="461.28" y="683" font-size="10.5" fill="#94a3b8">criado nesta versão</text>
+<text x="36" y="706" font-size="11" fill="#94a3b8">Regras K neutras: K-01 a K-04, K-06, K-07, K-15 e K-20 a K-23. Todo card de planejamento recebe também P-01, P-02, P-04 e P-05. Um prefixo digitado errado cai em entrega.</text>
+</svg>

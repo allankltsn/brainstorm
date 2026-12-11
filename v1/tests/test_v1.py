@@ -92,15 +92,22 @@ class Montagem(unittest.TestCase):
         self.assertIn("tools: Read, Grep, Glob, Bash\n", sm)  # sem Write nem Edit
         self.assertIn("tools: Read, Write, Edit, Grep, Glob\n", agente)
         self.assertIn("policies/untrusted-content.md", agente)
-        for cmd in ("finance", "cloudflare", "release", "threat-model", "board"):
+        for cmd in ("finance", "cloudflare", "release", "threat-model", "board", "ideas", "roadmap", "cycle"):
             self.assertTrue((p / ".claude" / "commands" / f"{cmd}.md").is_file(), cmd)
-        for perfil in ("external-first", "product-discovery", "kanban-board", "nestjs-prisma", "edge-cloudflare-vercel", "guardrails"):
+        for perfil in ("external-first", "product-discovery", "kanban-board", "project-planning", "nestjs-prisma",
+                       "edge-cloudflare-vercel", "guardrails"):
             self.assertTrue((p / ".engineering" / "profiles" / f"{perfil}.json").is_file(), perfil)
         for arq in ("workflow/external-first.md", "workflow/product-discovery.md", "policies/untrusted-content.md",
                     "templates/prd.md", "templates/financial-model.md", "templates/threat-model.md",
                     "templates/release-checklist.md", "templates/launch-plan.md",
                     "integrations/plugins/resolution.json", "workflow/kanban-board.md", "templates/kanban-card.md",
-                    "integrations/kanban/audit_board.py", "integrations/kanban/example-board.json"):
+                    "integrations/kanban/audit_board.py", "integrations/kanban/example-board.json",
+                    "workflow/project-planning.md", "templates/idea-card.md", "templates/epic-card.md",
+                    "templates/cycle-card.md", "templates/planning-session.md", "templates/release-card.md",
+                    "integrations/planning/blueprints.json", "integrations/planning/areas.json",
+                    "integrations/planning/planning_rules.py", "integrations/planning/plan_digest.py",
+                    "integrations/planning/setup_planning.py", "integrations/planning/example-planning.json",
+                    "integrations/planning/README.md"):
             self.assertTrue((p / ".engineering" / arq).is_file(), arq)
         projeto = json.loads((p / ".engineering" / "project.json").read_text())
         self.assertEqual(projeto["providers"], ["claude"])
@@ -135,6 +142,18 @@ class Montagem(unittest.TestCase):
                          "scrum-master"):
             self.assertEqual(res["roles"][canonico]["prefer"], "canonical", canonico)
         self.assertEqual(res["roles"]["backend"]["prefer"], "external")
+
+    def test_areas_cobrem_todos_os_papeis(self):
+        plano = self.arvore / "integrations" / "planning"
+        areas = json.loads((plano / "areas.json").read_text(encoding="utf-8"))
+        cat = json.loads((self.arvore / "template.json").read_text())
+        self.assertEqual(set(areas["roles"]), {r["id"] for r in cat["roles"]})
+        self.assertTrue(set(areas["roles"].values()) <= set(areas["areas"]))
+        for area in areas["areas"]:  # toda área tem um papel, ou está declarada como lacuna
+            self.assertTrue(area in areas["roles"].values() or area in areas["without_role"], area)
+        self.assertTrue(set(areas["without_role"]) <= set(areas["areas"]))
+        plantas = json.loads((plano / "blueprints.json").read_text(encoding="utf-8"))
+        self.assertEqual(areas["areas"], plantas["fields"]["Área"]["options"])
 
     def test_conflito_com_o_guilda_e_detectado(self):
         with tempfile.TemporaryDirectory() as d:

@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="774" height="585" viewBox="0 0 774 585" role="img" aria-label="Proposta de configuração: falta o campo Horizonte (lista de campos fictícia; trecho da saída real)">
+<title>Proposta de configuração: falta o campo Horizonte (lista de campos fictícia; trecho da saída real)</title>
+<rect width="774" height="585" rx="12" fill="#0b1220"/>
+<rect width="774" height="38" rx="12" fill="#16223a"/><rect y="26" width="774" height="12" fill="#16223a"/>
+<circle cx="20" cy="19" r="5.5" fill="#f87171"/><circle cx="38" cy="19" r="5.5" fill="#fbbf24"/><circle cx="56" cy="19" r="5.5" fill="#4ade80"/>
+<text x="387.0" y="23.5" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#94a3b8" text-anchor="middle">Proposta de configuração: falta o campo Horizonte (lista de campos fictícia; trecho da saída real)</text>
+<text x="22" y="62" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="12.5" fill="#e2e8f0" font-weight="700" xml:space="preserve">$ python setup_planning.py --campos campos.json</text>
+<text x="22" y="81" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="12.5" fill="#cbd5e1" xml:space="preserve">Proposta de configuração do planejamento (nada foi alterado)</text>
+<text x="22" y="100" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="12.5" fill="#cbd5e1" xml:space="preserve">Campos lidos de: arquivo campos.json</text>
+<text x="22" y="119" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="12.5" fill="#cbd5e1" xml:space="preserve">Estruturas: delivery, ideas, roadmap, areas, cycle, triage, release</text>
+<text x="22" y="138" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="12.5" fill="#cbd5e1" xml:space="preserve"></text>
+<text x="22" y="157" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="12.5" fill="#cbd5e1" xml:space="preserve">Campos: 11 ok, 1 a criar, 0 divergente(s), 0 em falta</text>
+<text x="22" y="176" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="12.5" fill="#4ade80" xml:space="preserve">  ok: Status</text>
+<text x="22" y="195" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="12.5" fill="#64748b" xml:space="preserve">  ...</text>
+<text x="22" y="214" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="12.5" fill="#4ade80" xml:space="preserve">  ok: Natureza</text>
+<text x="22" y="233" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="12.5" fill="#fbbf24" xml:space="preserve">  criar: Horizonte (SINGLE_SELECT: Agora, Próximo, Depois, Algum dia), para roadmap</text>
+<text x="22" y="252" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="12.5" fill="#4ade80" xml:space="preserve">  ok: Área</text>
+<text x="22" y="271" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="12.5" fill="#4ade80" xml:space="preserve">  ok: Início</text>
+<text x="22" y="290" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="12.5" fill="#cbd5e1" xml:space="preserve"></text>
+<text x="22" y="309" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="12.5" fill="#cbd5e1" xml:space="preserve">Views, criadas à mão na interface (o gh project não tem comando de view, e este script</text>
+<text x="22" y="328" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="12.5" fill="#cbd5e1" xml:space="preserve">    não lê as views que já existem):</text>
+<text x="22" y="347" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="12.5" fill="#64748b" xml:space="preserve">  ...</text>
+<text x="22" y="366" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="12.5" fill="#cbd5e1" xml:space="preserve">  - Ideias (ideas, obrigatória): tabela; filtro `natureza:Ideia`; agrupar por Status;</text>
+<text x="22" y="385" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="12.5" fill="#cbd5e1" xml:space="preserve">      ordenar por Priority; campos visíveis: Status, Priority, Área</text>
+<text x="22" y="404" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="12.5" fill="#cbd5e1" xml:space="preserve">  - Caixa de entrada (ideas, opcional): tabela; filtro `is:draft`</text>
+<text x="22" y="423" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="12.5" fill="#64748b" xml:space="preserve">      não conferido no GitHub: qualificador is:draft</text>
+<text x="22" y="442" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="12.5" fill="#cbd5e1" xml:space="preserve">  - Horizontes (roadmap, obrigatória): quadro; filtro `natureza:Roteiro`; colunas por Horizonte;</text>
+<text x="22" y="461" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="12.5" fill="#cbd5e1" xml:space="preserve">      ordenar por Priority; campos visíveis: Status, Área, Due date</text>
+<text x="22" y="480" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="12.5" fill="#64748b" xml:space="preserve">  ...</text>
+<text x="22" y="499" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="12.5" fill="#cbd5e1" xml:space="preserve"></text>
+<text x="22" y="518" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="12.5" fill="#fbbf24" xml:space="preserve">Proposta de configuração: só aplique depois da autorização (workflow/github-projects.md).</text>
+<text x="22" y="537" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="12.5" fill="#fbbf24" xml:space="preserve">Nada aqui foi testado contra o GitHub real: confira o resultado no primeiro uso.</text>
+<text x="22" y="556" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="12.5" fill="#64748b" xml:space="preserve">  ... (trecho; a saída completa lista os 12 campos, as 11 views e os passos manuais)</text>
+</svg>
