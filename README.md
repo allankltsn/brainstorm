@@ -23,6 +23,7 @@ Este repositório documenta o plano para ter **uma equipe de agentes de IA reapr
 | 10 | [Roteiro](docs/10-roteiro.md) | Marcos e critérios de pronto |
 | 11 | [Como funciona cada estratégia](docs/11-estrategias.md) | A v0 e a v1 explicadas, com diagramas e saídas reais |
 | 12 | [Gestão por quadro Kanban](docs/12-kanban.md) | Card em duas camadas, cinco etapas, Scrum Master e auditoria do quadro |
+| 13 | [Planejamento de projetos](docs/13-planejamento.md) | Ideias, roteiro, ciclos, lançamentos, áreas e triagem no mesmo quadro, com um portão por período |
 
 ## Resumo em dez linhas
 
@@ -41,17 +42,17 @@ Este repositório documenta o plano para ter **uma equipe de agentes de IA reapr
 
 A pasta [`v0/`](v0/README.md) traz uma primeira versão funcional **sem o guilda**: um marketplace de plugins do Claude Code com 11 agentes, 10 skills, hooks de proteção, teto de custo e uma CLI de fases e portões.
 
-A pasta [`v1/`](v1/README.md) traz a versão **com o guilda**: uma sobreposição aditiva sobre o `guilda` 2.0.0, montada e instalada pelo motor dele, com 4 papéis, 5 ações, 6 perfis, o quadro Kanban auditado, a tabela "externo primeiro" e o mod `guardrails`. As decisões aplicadas estão em [`v1/docs/decisoes.md`](v1/docs/decisoes.md).
+A pasta [`v1/`](v1/README.md) traz a versão **com o guilda**: uma sobreposição aditiva sobre o `guilda` 2.0.0, montada e instalada pelo motor dele, com 4 papéis, 8 ações, 7 perfis, o quadro Kanban auditado, o planejamento de projetos no mesmo quadro, a tabela "externo primeiro" e o mod `guardrails`. As decisões aplicadas estão em [`v1/docs/decisoes.md`](v1/docs/decisoes.md).
 
 ## Como regenerar os diagramas
 
-Os 58 diagramas em `docs/assets/` são SVG gerados por script, sem dependências:
+Os 68 diagramas em `docs/assets/` são SVG gerados por script, sem dependências:
 
 ```sh
 python3 tools/diagramas/gerar.py
 ```
 
-Para mudar um diagrama, edite `tools/diagramas/fluxos.py`, `ferramentas.py`, `estrategias.py` ou `kanban.py` e gere de novo.
+Para mudar um diagrama, edite `tools/diagramas/fluxos.py`, `ferramentas.py`, `estrategias.py`, `kanban.py` ou `planejamento.py` e gere de novo.
 
 ## Nota sobre este repositório ser público
 

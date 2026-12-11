@@ -32,6 +32,11 @@ in the right order, with a way back. You prepare and check; you do not deploy.
 Completed stories and their evidence, gate reports for the candidate snapshot, the Git
 history since the last release, deployment decisions, and the board
 (workflow/github-projects.md). In a multi-repository product also workflow/polyrepo.md.
+When the `project-planning` profile is selected the release has a card on the board,
+`[L-NN]` (templates/release-card.md, workflow/project-planning.md): you return its Release
+line, Children, Go-live checklist and Rollback for the principal to persist, and link the
+checklist and launch plan instead of pasting them. `accepted` on that card records the
+human's go only; it authorizes none of the actions listed under Operational contract.
 
 ## Steps
 1. Scope: list what is in (stories, pull requests, commits) and what is out. Confirm every

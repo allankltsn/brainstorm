@@ -224,4 +224,4 @@ Um ajuste em relação ao combinado no item 2: o papel de Scrum Master é soment
 
 Detalhes do contrato em [`kanban-board.md`](../v1/overlay/core/workflow/kanban-board.md) e do modelo de card em [`kanban-card.md`](../v1/overlay/core/templates/kanban-card.md).
 
-Voltar ao [início](../README.md).
+Próximo: [Planejamento de projetos](13-planejamento.md).

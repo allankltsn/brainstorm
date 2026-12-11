@@ -1,0 +1,336 @@
+{
+ "nota": "Quadro fictício para demonstrar e testar as regras de planejamento. Não são dados reais; audite com --agora 2026-11-16T00:00:00Z.",
+ "rascunhos": [
+  {
+   "title": "treino em dupla?",
+   "created_at": "2026-10-20T12:00:00Z"
+  },
+  {
+   "title": "desconto para quem indicar um amigo",
+   "created_at": "2026-11-14T12:00:00Z"
+  }
+ ],
+ "cards": [
+  {
+   "repo": "exemplo/hub",
+   "number": 30,
+   "title": "[PL-01] Ideação: retenção de alunos",
+   "status": "accepted",
+   "etapa": "Concluído",
+   "precisa": "não",
+   "natureza": "Ritual",
+   "agent": "",
+   "gates": "",
+   "updated_at": "2026-11-06T09:00:00Z",
+   "body": "## Resumo\n- **O quê:** Rodada de ideias sobre retenção de alunos.\n- **Por quê:** Escolher o que entra no roteiro do trimestre.\n- **Agora:** Respondido por você em 06/11.\n- **Falta:** Fechar o registro.\n- **Precisa de você:** não\n\n<details open>\n<summary>Session sheet</summary>\n\n### Session\nRitual: ideation | Topic: retenção de alunos\n\n### Goal\nLista curta de ideias avaliadas, com recomendação, para a Ana decidir.\n\n### Inputs\nRelatório de usabilidade de outubro e números de frequência do mês (docs/discovery/frequencia-2026-10.md).\n\n### Participants\n| Function | Source (external plugin:agent or canonical role) | Instance |\n|---|---|---|\n| product | canonical product-owner | po-1 |\n| research | canonical ux-researcher | ux-1 |\n| marketing | canonical marketing | mk-1 |\n\n### Contributions\n| Instance | Returned | Not dispatched (reason) |\n|---|---|---|\n| po-1 | 6 ideias | |\n| ux-1 | 5 ideias | |\n| mk-1 | 7 ideias | |\n\n### Outputs\nexemplo/hub#31, exemplo/hub#32 e exemplo/hub#33 criadas; exemplo/hub#40 criado a partir da 31. As demais ideias estão em um comentário deste card.\n\n### Decisions requested\n| # | Item | Proposal | Recommendation | Human decision |\n|---|---|---|---|---|\n| 1 | exemplo/hub#31 | Promover a épico | Sim: ataca a maior causa de abandono | sim |\n| 2 | exemplo/hub#32 | Estacionar até fevereiro | Sim: depende do pagamento recorrente | sim, rever em 2027-02-01 |\n| 3 | exemplo/hub#40 | Comprometer no horizonte Agora | Sim: viabilidade checada pelo architect | sim |\n\n### Blocked\nReason: <...> | Unblocks: <who or what> | Prior status: <status>\n\n### Human acceptance\nAna, 2026-11-06, as três decisões da tabela, respondidas em um comentário deste card\n\n</details>\n",
+   "log": [
+    "LOG STATUS | 2026-11-03T09:00:00Z | principal | PL-01 | open -> pending | https://github.com/exemplo/hub/issues/30#issuecomment-3001",
+    "LOG STATUS | 2026-11-04T09:00:00Z | principal | PL-01 | pending -> in-progress | https://github.com/exemplo/hub/issues/30#issuecomment-3002",
+    "LOG STATUS | 2026-11-05T09:00:00Z | principal | PL-01 | in-progress -> in-review | https://github.com/exemplo/hub/issues/30#issuecomment-3003",
+    "LOG STATUS | 2026-11-05T09:00:00Z | principal | PL-01 | in-review -> completed | https://github.com/exemplo/hub/issues/30#issuecomment-3004",
+    "LOG STATUS | 2026-11-06T09:00:00Z | humano Ana | PL-01 | completed -> accepted | https://github.com/exemplo/hub/issues/30#issuecomment-3005"
+   ]
+  },
+  {
+   "repo": "exemplo/hub",
+   "number": 31,
+   "title": "[I-001] Lembrete de treino por mensagem",
+   "status": "closed",
+   "etapa": "Concluído",
+   "precisa": "não",
+   "natureza": "Ideia",
+   "agent": "",
+   "gates": "",
+   "area": "Produto",
+   "priority": "high",
+   "updated_at": "2026-11-07T09:00:00Z",
+   "body": "## Resumo\n- **O quê:** Lembrar o aluno do treino por mensagem.\n- **Por quê:** As faltas caem quando há lembrete.\n- **Agora:** Promovida ao roteiro.\n- **Falta:** Nada.\n- **Precisa de você:** não\n\n<details>\n<summary>Agent sheet</summary>\n\n### Origin\nSource: ideation round | Date: 2026-11-04 | Anchor: exemplo/hub#30\n\n### Problem\nAlunos esquecem o treino marcado e perdem o hábito.\n\n### Evidence and assumptions\n[ASSUMPTION] lembretes reduzem faltas; conferir com os números de frequência.\n\n### Priority basis\nMethod: ICE | Inputs: impact=8 confidence=6 ease=7\n\n### Recommendation\npromote as epic: maior impacto esperado na retenção\n\n### Decision\nDecided by: Ana | Date: 2026-11-06 | Decision: promote | Decided in: exemplo/hub#30\nPromoted to: exemplo/hub#40\n\n### Blocked\nReason: <...> | Unblocks: <who or what> | Prior status: <status>\n\n</details>\n",
+   "log": [
+    "LOG STATUS | 2026-11-05T09:00:00Z | principal | I-001 | open -> pending | https://github.com/exemplo/hub/issues/31#issuecomment-3101",
+    "LOG STATUS | 2026-11-07T09:00:00Z | principal | I-001 | pending -> closed | https://github.com/exemplo/hub/issues/31#issuecomment-3102"
+   ]
+  },
+  {
+   "repo": "exemplo/hub",
+   "number": 32,
+   "title": "[I-002] Plano família",
+   "status": "pending",
+   "etapa": "A fazer",
+   "precisa": "não",
+   "natureza": "Ideia",
+   "agent": "",
+   "gates": "",
+   "area": "Produto",
+   "priority": "medium",
+   "updated_at": "2026-07-01T10:00:00Z",
+   "body": "## Resumo\n- **O quê:** Um plano para a família treinar junta.\n- **Por quê:** Pode aumentar a receita por casa.\n- **Agora:** Estacionada até fevereiro.\n- **Falta:** Rever em 01/02/2027.\n- **Precisa de você:** não\n\n<details>\n<summary>Agent sheet</summary>\n\n### Origin\nSource: ideation round | Date: 2026-11-04 | Anchor: exemplo/hub#30\n\n### Problem\nFamílias pagam planos separados e desistem pelo preço.\n\n### Evidence and assumptions\n[ASSUMPTION] sem dado próprio; pedido ouvido em três conversas.\n\n### Priority basis\nMethod: ICE | Inputs: impact=6 confidence=3 ease=4\n\n### Recommendation\npark until 2027-02-01: depende do pagamento recorrente\n\n### Decision\nDecided by: Ana | Date: 2026-11-06 | Decision: park | Decided in: exemplo/hub#30\nRevisit on: 2027-02-01\n\n### Blocked\nReason: <...> | Unblocks: <who or what> | Prior status: <status>\n\n</details>\n",
+   "log": [
+    "LOG STATUS | 2026-11-05T09:00:00Z | principal | I-002 | open -> pending | https://github.com/exemplo/hub/issues/32#issuecomment-3201"
+   ]
+  },
+  {
+   "repo": "exemplo/hub",
+   "number": 33,
+   "title": "[I-003] Ranking entre amigos",
+   "status": "open",
+   "etapa": "A fazer",
+   "precisa": "não",
+   "natureza": "",
+   "agent": "",
+   "gates": "",
+   "area": "",
+   "priority": "",
+   "updated_at": "2026-10-01T10:00:00Z",
+   "body": "",
+   "log": []
+  },
+  {
+   "repo": "exemplo/hub",
+   "number": 34,
+   "title": "[I-004] Modo offline",
+   "status": "pending",
+   "etapa": "A fazer",
+   "precisa": "não",
+   "natureza": "Ideia",
+   "agent": "",
+   "gates": "",
+   "area": "",
+   "priority": "",
+   "updated_at": "2026-11-15T10:00:00Z",
+   "body": "## Resumo\n- **O quê:** Usar o aplicativo sem internet.\n- **Por quê:** Academias têm sinal ruim.\n- **Agora:** Avaliada pela metade.\n- **Falta:** Completar a avaliação.\n- **Precisa de você:** não\n\n<details>\n<summary>Agent sheet</summary>\n\n### Origin\nSource: human note | Date: 2026-11-10 | Anchor: none\n\n### Problem\nSem sinal o aluno não vê o treino do dia.\n\n### Evidence and assumptions\n<signal with source and date, or [ASSUMPTION]>\n\n### Priority basis\nMethod: <ICE | RICE | WSJF | MoSCoW | value vs effort> | Inputs: <the numbers or classes used>\n\n### Recommendation\n<promote as epic | promote as story | park until YYYY-MM-DD | decline>: <one-line reason>\n\n### Decision\nDecided by: <human> | Date: <UTC date> | Decision: <promote | park | decline | duplicate> | Decided in: <owner/repo#N>\nPromoted to: <owner/repo#N> | Duplicate of: <owner/repo#N> | Reason: <when declined> | Revisit on: <YYYY-MM-DD when parked>\n\n### Blocked\nReason: <...> | Unblocks: <who or what> | Prior status: <status>\n\n</details>\n",
+   "log": [
+    "LOG STATUS | 2026-11-11T09:00:00Z | principal | I-004 | open -> pending | https://github.com/exemplo/hub/issues/34#issuecomment-3401"
+   ]
+  },
+  {
+   "repo": "exemplo/hub",
+   "number": 35,
+   "title": "[I-005] Integração com relógio",
+   "status": "in-progress",
+   "etapa": "Em andamento",
+   "precisa": "não",
+   "natureza": "Ideia",
+   "agent": "backend · be-2",
+   "gates": "",
+   "area": "Engenharia",
+   "priority": "low",
+   "updated_at": "2026-11-15T10:00:00Z",
+   "body": "## Resumo\n- **O quê:** Ler os dados do relógio do aluno.\n- **Por quê:** Menos digitação durante o treino.\n- **Agora:** Alguém começou a implementar antes da decisão.\n- **Falta:** Voltar para pending e pedir a sua decisão.\n- **Precisa de você:** não\n\n<details>\n<summary>Agent sheet</summary>\n\n### Origin\nSource: human note | Date: 2026-11-10 | Anchor: none\n\n### Problem\nO aluno digita as repetições à mão.\n\n### Evidence and assumptions\n<signal with source and date, or [ASSUMPTION]>\n\n### Priority basis\nMethod: MoSCoW | Inputs: could\n\n### Recommendation\npromote as story: esforço pequeno\n\n### Decision\nDecided by: <human> | Date: <UTC date> | Decision: <promote | park | decline | duplicate> | Decided in: <owner/repo#N>\nPromoted to: <owner/repo#N> | Duplicate of: <owner/repo#N> | Reason: <when declined> | Revisit on: <YYYY-MM-DD when parked>\n\n### Blocked\nReason: <...> | Unblocks: <who or what> | Prior status: <status>\n\n</details>\n",
+   "log": [
+    "LOG STATUS | 2026-11-11T09:00:00Z | principal | I-005 | open -> pending | https://github.com/exemplo/hub/issues/35#issuecomment-3501",
+    "LOG STATUS | 2026-11-13T09:00:00Z | backend · be-2 | I-005 | pending -> in-progress | https://github.com/exemplo/hub/issues/35#issuecomment-3502"
+   ]
+  },
+  {
+   "repo": "exemplo/hub",
+   "number": 40,
+   "title": "[E-01] Lembretes que trazem o aluno de volta",
+   "status": "in-progress",
+   "etapa": "Em andamento",
+   "precisa": "não",
+   "natureza": "Roteiro",
+   "agent": "",
+   "gates": "",
+   "type": "epic",
+   "area": "Produto",
+   "priority": "high",
+   "horizonte": "Agora",
+   "inicio": "2026-11-09",
+   "due": "2026-12-18",
+   "updated_at": "2026-11-15T10:00:00Z",
+   "body": "## Resumo\n- **O quê:** Lembretes que fazem o aluno voltar a treinar.\n- **Por quê:** Retenção é a meta do trimestre.\n- **Agora:** Em entrega: uma história aceita, uma em andamento.\n- **Falta:** Concluir a história 42.\n- **Precisa de você:** não\n\n<details>\n<summary>Agent sheet</summary>\n\n### Outcome\nMenos faltas em treinos marcados. Origin: exemplo/hub#31\n\n### Success metric\nFaltas em treinos marcados: de 30% para 20% em 60 dias; baseline not measured, coletar no primeiro ciclo.\n\n### Scope\nIn: lembrete por mensagem e por push | Out: mudanças no agendamento\n\n### Dependencies and risks\nDepende do provedor de mensagens (escolha registrada em exemplo/hub#30). Risco: custo por mensagem, dono product-finance.\n\n### Children\n- exemplo/hub#41 [S-041] Lembrete por push\n- exemplo/hub#42 [S-042] Lembrete por mensagem\n\n### Roadmap decision\nDecided by: Ana | Date: 2026-11-06 | Decided in: exemplo/hub#30 | Checked by: architect · ar-1\n\n### Outcome check\n<how the outcome was checked after the children were accepted, by whom, with the evidence link; or \"not measured\" with the reason>\n\n### Blocked\nReason: <...> | Unblocks: <who or what> | Prior status: <status>\n\n### Human acceptance\npending\n\n</details>\n",
+   "log": [
+    "LOG STATUS | 2026-11-06T09:00:00Z | principal | E-01 | open -> pending | https://github.com/exemplo/hub/issues/40#issuecomment-4001",
+    "LOG STATUS | 2026-11-09T09:00:00Z | principal | E-01 | pending -> in-progress | https://github.com/exemplo/hub/issues/40#issuecomment-4002"
+   ]
+  },
+  {
+   "repo": "exemplo/hub",
+   "number": 41,
+   "title": "[S-041] Lembrete por push",
+   "status": "accepted",
+   "etapa": "Concluído",
+   "precisa": "não",
+   "natureza": "Entrega",
+   "agent": "frontend-senior · fe-1",
+   "gates": "R✔ S✔ P✔ Q✔",
+   "type": "story",
+   "area": "Engenharia",
+   "priority": "high",
+   "updated_at": "2026-11-15T10:00:00Z",
+   "body": "## Resumo\n- **O quê:** Lembrete de treino por notificação push.\n- **Por quê:** O aluno esquece o treino marcado.\n- **Agora:** Aceito por você em 15/11.\n- **Falta:** Nada.\n- **Precisa de você:** não\n\n<details>\n<summary>Agent sheet</summary>\n\n### Context\nStory of epic [E-01]; FR-07, BR-05.\n\n### Business rules\n- BR-05: at most one reminder per scheduled session\n\n### Acceptance criteria\n- [ ] Given a session scheduled for tomorrow, when the reminder time arrives, then one push notification is sent\n\n### Scope\nWrite: apps/web/src/reminders | Do not touch: packages/ | Snapshot/base: a1b2c3d | Personal data: yes\n\n### Definition of Ready\n- [x] Narrative and criteria are clear and testable\n- [x] Business rules cited by ID\n- [x] Design and contract referenced\n- [x] Dependencies resolved or declared\n- [x] Personal data and risks marked\n\n### Staffing\n| Function | Source | Instance | Model tier and reason |\n|---|---|---|---|\n| author | canonical frontend-senior | fe-1 | standard - padrão conhecido |\n\n### Evidence\nPR exemplo/web#38, docs/evidence/s-041.md\n\n### Gates\n| Gate | Instance | Verdict | SHA | Report |\n|---|---|---|---|---|\n| review | rv-1 | approved | a1b2c3d | docs/evidence/review.md |\n| security | sec-1 | approved | a1b2c3d | docs/evidence/security.md |\n| privacy | pv-1 | approved | a1b2c3d | docs/evidence/privacy.md |\n| qa | qa-1 | approved | a1b2c3d | docs/evidence/qa.md |\n\n### Findings\n\n\n### Blocked\nReason: <...> | Unblocks: <who or what> | Prior status: <status>\n\n### Definition of Done\n- [x] Every criterion proven with evidence\n- [x] Automated tests pass on the final snapshot\n- [x] Review, security and QA approved on the same snapshot\n- [x] Privacy approved when personal data is involved\n- [x] Documentation and changelog updated\n\n### Human acceptance\nAna, 2026-11-15, escopo completo\n\n</details>\n",
+   "log": [
+    "LOG STATUS | 2026-11-10T10:00:00Z | principal | S-041 | open -> pending | docs/x.md",
+    "LOG STATUS | 2026-11-11T10:00:00Z | fe-1 | S-041 | pending -> in-progress | docs/x.md",
+    "LOG STATUS | 2026-11-12T10:00:00Z | fe-1 | S-041 | in-progress -> in-review | docs/x.md",
+    "LOG STATUS | 2026-11-13T10:00:00Z | principal | S-041 | in-review -> completed | docs/x.md",
+    "LOG STATUS | 2026-11-15T10:00:00Z | humano Ana | S-041 | completed -> accepted | https://github.com/exemplo/hub/issues/41#issuecomment-4105"
+   ]
+  },
+  {
+   "repo": "exemplo/hub",
+   "number": 42,
+   "title": "[S-042] Lembrete por mensagem",
+   "status": "in-progress",
+   "etapa": "Em andamento",
+   "precisa": "não",
+   "natureza": "Entrega",
+   "agent": "backend · be-1",
+   "gates": "R… S… P… Q…",
+   "type": "story",
+   "area": "",
+   "priority": "high",
+   "updated_at": "2026-11-15T20:00:00Z",
+   "body": "## Resumo\n- **O quê:** Lembrete de treino por mensagem.\n- **Por quê:** Nem todo aluno aceita notificação push.\n- **Agora:** Com o backend, implementando o envio da mensagem.\n- **Falta:** Testes e entrega para validação.\n- **Precisa de você:** não\n\n<details>\n<summary>Agent sheet</summary>\n\n### Context\nStory of epic [E-01]; FR-08, BR-05.\n\n### Business rules\n- BR-05: at most one reminder per scheduled session\n\n### Acceptance criteria\n- [ ] Given a session scheduled for tomorrow, when the reminder time arrives, then one message is sent\n\n### Scope\nWrite: apps/api/src/reminders | Do not touch: packages/ | Snapshot/base: a1b2c3d | Personal data: yes\n\n### Definition of Ready\n- [x] Narrative and criteria are clear and testable\n- [x] Business rules cited by ID\n- [x] Design and contract referenced\n- [x] Dependencies resolved or declared\n- [x] Personal data and risks marked\n\n### Staffing\n| Function | Source | Instance | Model tier and reason |\n|---|---|---|---|\n| author | canonical backend | be-1 | standard - padrão conhecido |\n\n### Evidence\n\n\n### Gates\n| Gate | Instance | Verdict | SHA | Report |\n|---|---|---|---|---|\n| review | rv-1 | pending |  | docs/evidence/review.md |\n| security | sec-1 | pending |  | docs/evidence/security.md |\n| privacy | pv-1 | pending |  | docs/evidence/privacy.md |\n| qa | qa-1 | pending |  | docs/evidence/qa.md |\n\n### Findings\n\n\n### Blocked\nReason: <...> | Unblocks: <who or what> | Prior status: <status>\n\n### Definition of Done\n- [ ] Every criterion proven with evidence\n- [ ] Automated tests pass on the final snapshot\n- [ ] Review, security and QA approved on the same snapshot\n- [ ] Privacy approved when personal data is involved\n- [ ] Documentation and changelog updated\n\n### Human acceptance\npending\n\n</details>\n",
+   "log": [
+    "LOG STATUS | 2026-11-10T10:00:00Z | principal | S-042 | open -> pending | docs/x.md",
+    "LOG STATUS | 2026-11-11T10:00:00Z | be-1 | S-042 | pending -> in-progress | docs/x.md"
+   ]
+  },
+  {
+   "repo": "exemplo/hub",
+   "number": 43,
+   "title": "[E-02] Pagamento recorrente",
+   "status": "completed",
+   "etapa": "Aguardando você",
+   "precisa": "sim",
+   "natureza": "Roteiro",
+   "agent": "",
+   "gates": "",
+   "type": "epic",
+   "area": "Produto",
+   "priority": "high",
+   "horizonte": "Agora",
+   "inicio": "2026-11-03",
+   "due": "2026-11-30",
+   "updated_at": "2026-11-13T09:00:00Z",
+   "body": "## Resumo\n- **O quê:** Cobrança mensal automática.\n- **Por quê:** Menos inadimplência.\n- **Agora:** Marcado como pronto para o seu aceite.\n- **Falta:** Aceitar o resultado.\n- **Precisa de você:** sim: aceitar o resultado\n\n<details>\n<summary>Agent sheet</summary>\n\n### Outcome\nMensalidade cobrada sem ação manual.\n\n### Success metric\nInadimplência: not measured, sem histórico.\n\n### Scope\nIn: cartão | Out: boleto\n\n### Dependencies and risks\nProvedor de pagamento já contratado. Risco: estorno, dono product-finance.\n\n### Children\n- exemplo/hub#46 [D-1] Requisitos do pagamento\n\n### Roadmap decision\nDecided by: Ana | Date: 2026-11-03 | Decided in: exemplo/hub#51 | Checked by: architect · ar-1\n\n### Outcome check\n<how the outcome was checked after the children were accepted, by whom, with the evidence link; or \"not measured\" with the reason>\n\n### Blocked\nReason: <...> | Unblocks: <who or what> | Prior status: <status>\n\n### Human acceptance\npending\n\n</details>\n",
+   "log": [
+    "LOG STATUS | 2026-11-03T09:00:00Z | principal | E-02 | open -> pending | https://github.com/exemplo/hub/issues/43#issuecomment-4301",
+    "LOG STATUS | 2026-11-04T09:00:00Z | principal | E-02 | pending -> in-progress | https://github.com/exemplo/hub/issues/43#issuecomment-4302",
+    "LOG STATUS | 2026-11-12T09:00:00Z | principal | E-02 | in-progress -> in-review | https://github.com/exemplo/hub/issues/43#issuecomment-4303",
+    "LOG STATUS | 2026-11-13T09:00:00Z | principal | E-02 | in-review -> completed | https://github.com/exemplo/hub/issues/43#issuecomment-4304"
+   ]
+  },
+  {
+   "repo": "exemplo/hub",
+   "number": 45,
+   "title": "[E-03] Aplicativo para professores",
+   "status": "open",
+   "etapa": "A fazer",
+   "precisa": "não",
+   "natureza": "Roteiro",
+   "agent": "",
+   "gates": "",
+   "type": "epic",
+   "area": "Produto",
+   "priority": "medium",
+   "horizonte": "",
+   "inicio": "",
+   "due": "",
+   "updated_at": "2026-09-17T10:00:00Z",
+   "body": "## Resumo\n- **O quê:** Um aplicativo para o professor montar treinos.\n- **Por quê:** Hoje ele usa planilha.\n- **Agora:** No roteiro, sem horizonte.\n- **Falta:** Decidir o horizonte.\n- **Precisa de você:** não\n\n<details>\n<summary>Agent sheet</summary>\n\n### Outcome\n<the change in user or business behaviour this item must produce; Origin: owner/repo#N of the idea, if any>\n\n### Success metric\n<metric, baseline and target, or \"not measured\" with the reason>\n\n### Scope\nIn: <...> | Out: <...>\n\n### Dependencies and risks\n<cards, decisions or external facts this depends on; risks with owner>\n\n### Children\n- <owner/repo#N> <title>\n\n### Roadmap decision\nDecided by: <human> | Date: <UTC date> | Decided in: <owner/repo#N of the cycle or session card> | Checked by: <instance other than the author>\n\n### Outcome check\n<how the outcome was checked after the children were accepted, by whom, with the evidence link; or \"not measured\" with the reason>\n\n### Blocked\nReason: <...> | Unblocks: <who or what> | Prior status: <status>\n\n### Human acceptance\npending\n\n</details>\n",
+   "log": []
+  },
+  {
+   "repo": "exemplo/hub",
+   "number": 46,
+   "title": "[D-1] Requisitos do pagamento",
+   "status": "pending",
+   "etapa": "A fazer",
+   "precisa": "não",
+   "natureza": "Roteiro",
+   "agent": "",
+   "gates": "",
+   "type": "epic",
+   "area": "Produto",
+   "priority": "high",
+   "horizonte": "Agora",
+   "inicio": "2026-11-02",
+   "due": "2026-11-10",
+   "updated_at": "2026-11-15T10:00:00Z",
+   "body": "## Resumo\n- **O quê:** Requisitos do pagamento recorrente.\n- **Por quê:** Sem eles não há histórias prontas.\n- **Agora:** Marcado como comprometido.\n- **Falta:** Registrar a sua decisão de compromisso.\n- **Precisa de você:** não\n\n<details>\n<summary>Agent sheet</summary>\n\n### Outcome\nPRD do pagamento aceito.\n\n### Success metric\nnot measured: fase de descoberta, o resultado é o PRD aceito.\n\n### Scope\nIn: cartão | Out: boleto\n\n### Dependencies and risks\nModelo financeiro revisado (docs/discovery/financial-model.md).\n\n### Children\n- <owner/repo#N> <title>\n\n### Roadmap decision\nDecided by: <human> | Date: <UTC date> | Decided in: <owner/repo#N of the cycle or session card> | Checked by: <instance other than the author>\n\n### Outcome check\n<how the outcome was checked after the children were accepted, by whom, with the evidence link; or \"not measured\" with the reason>\n\n### Blocked\nReason: <...> | Unblocks: <who or what> | Prior status: <status>\n\n### Human acceptance\npending\n\n</details>\n",
+   "log": [
+    "LOG STATUS | 2026-11-04T09:00:00Z | principal | D-1 | open -> pending | https://github.com/exemplo/hub/issues/46#issuecomment-4601"
+   ]
+  },
+  {
+   "repo": "exemplo/hub",
+   "number": 50,
+   "title": "[C-07] Ciclo de 09 a 15 de novembro",
+   "status": "in-progress",
+   "etapa": "Em andamento",
+   "precisa": "não",
+   "natureza": "Ciclo",
+   "agent": "",
+   "gates": "",
+   "updated_at": "2026-11-15T10:00:00Z",
+   "body": "## Resumo\n- **O quê:** Entregar os lembretes de treino.\n- **Por quê:** É o primeiro passo da meta de retenção.\n- **Agora:** Em andamento, último dia.\n- **Falta:** Revisão do ciclo.\n- **Precisa de você:** não\n\n<details open>\n<summary>Cycle sheet</summary>\n\n### Period\nPeriod: 2026-11-09..2026-11-15\n\n### Goal\nAs duas histórias de lembrete aceitas.\n\n### Commitment\n- [x] exemplo/hub#41 [S-041] Lembrete por push\n- [ ] exemplo/hub#42 [S-042] Lembrete por mensagem\n\n### Review\n<script block from plan_digest.py: accepted in the period, carried over, rework rounds, waiting on the human; \"not measured\" where a number does not exist>\n\n### Retro\n<facts; causes; at most three proposed changes, the smallest that would help; nothing is applied before the human decides>\n\n### Decisions requested\n| # | Item | Proposal | Recommendation | Human decision |\n|---|---|---|---|---|\n| 1 | <owner/repo#N or topic> | <what is proposed> | <recommended option and why> | pending |\n\n### Blocked\nReason: <...> | Unblocks: <who or what> | Prior status: <status>\n\n### Human acceptance\npending\n\n</details>\n",
+   "log": [
+    "LOG STATUS | 2026-11-08T09:00:00Z | principal | C-07 | open -> pending | https://github.com/exemplo/hub/issues/50#issuecomment-5001",
+    "LOG STATUS | 2026-11-09T09:00:00Z | principal | C-07 | pending -> in-progress | https://github.com/exemplo/hub/issues/50#issuecomment-5002"
+   ]
+  },
+  {
+   "repo": "exemplo/hub",
+   "number": 51,
+   "title": "[C-06] Ciclo de 02 a 08 de novembro",
+   "status": "completed",
+   "etapa": "Aguardando você",
+   "precisa": "sim",
+   "natureza": "Ciclo",
+   "agent": "",
+   "gates": "",
+   "updated_at": "2026-11-10T09:00:00Z",
+   "body": "## Resumo\n- **O quê:** Preparar o roteiro do trimestre.\n- **Por quê:** Sem roteiro não há prioridade.\n- **Agora:** Aguardando as suas respostas.\n- **Falta:** Responder as decisões.\n- **Precisa de você:** sim: responder as decisões da tabela em um comentário\n\n<details open>\n<summary>Cycle sheet</summary>\n\n### Period\nPeriod: 2026-11-02..2026-11-08\n\n### Goal\nRoteiro do trimestre proposto.\n\n### Commitment\n- [x] exemplo/hub#30 [PL-01] Ideação: retenção de alunos\n- [ ] exemplo/hub#46 [D-1] Requisitos do pagamento\n\n### Review\n<script block from plan_digest.py: accepted in the period, carried over, rework rounds, waiting on the human; \"not measured\" where a number does not exist>\n\n### Retro\nFato: a ideação terminou no prazo e os requisitos do pagamento não. Causa provável: a escolha do provedor demorou. Proposta: pedir as decisões no início do ciclo.\n\n### Decisions requested\n| # | Item | Proposal | Recommendation | Human decision |\n|---|---|---|---|---|\n| 1 | exemplo/hub#45 | Mover para Próximo | | pending |\n\n### Blocked\nReason: <...> | Unblocks: <who or what> | Prior status: <status>\n\n### Human acceptance\npending\n\n</details>\n",
+   "log": [
+    "LOG STATUS | 2026-11-01T09:00:00Z | principal | C-06 | open -> pending | https://github.com/exemplo/hub/issues/51#issuecomment-5101",
+    "LOG STATUS | 2026-11-02T09:00:00Z | principal | C-06 | pending -> in-progress | https://github.com/exemplo/hub/issues/51#issuecomment-5102",
+    "LOG STATUS | 2026-11-09T09:00:00Z | principal | C-06 | in-progress -> in-review | https://github.com/exemplo/hub/issues/51#issuecomment-5103",
+    "LOG STATUS | 2026-11-10T09:00:00Z | principal | C-06 | in-review -> completed | https://github.com/exemplo/hub/issues/51#issuecomment-5104"
+   ]
+  },
+  {
+   "repo": "exemplo/hub",
+   "number": 60,
+   "title": "[L-01] Lançamento dos lembretes para todos os alunos",
+   "status": "in-progress",
+   "etapa": "Em andamento",
+   "precisa": "não",
+   "natureza": "Lançamento",
+   "agent": "",
+   "gates": "",
+   "priority": "high",
+   "inicio": "2026-11-16",
+   "due": "2026-12-01",
+   "updated_at": "2026-11-15T10:00:00Z",
+   "body": "## Resumo\n- **O quê:** Abrir os lembretes de treino para todos os alunos.\n- **Por quê:** É a primeira entrega da meta de retenção.\n- **Agora:** Em preparação: uma história aceita, uma em andamento.\n- **Falta:** Concluir a história 42 e a lista de verificação.\n- **Precisa de você:** não\n\n<details open>\n<summary>Release sheet</summary>\n\n### Release\nVersion: 1.4 | Target date: 2026-12-01 | Kind: launch\n\n### Children\n- exemplo/hub#41 [S-041] Lembrete por push\n- exemplo/hub#42 [S-042] Lembrete por mensagem\n\n### Go-live checklist\n| Area | Item | Owner | State |\n|---|---|---|---|\n| Engenharia | Histórias 41 e 42 aceitas | principal | pending |\n| Marketing | Plano de lançamento revisado (docs/launch-plan.md) | marketing | pending |\n| Operação | Lista de release conferida (docs/release-checklist.md) | release | pending |\n| Segurança | Texto das mensagens revisado quanto a dados pessoais | privacy-compliance | done |\n\n### Rollback\nDesligar os lembretes no painel e voltar à versão 1.3. Quem faz: sre. Sinal: falha de envio acima de 5% na primeira hora.\n\n### Go decision\nDecided by: <human> | Date: <UTC date> | Decision: <go | no-go> | Decided in: <owner/repo#N or comment link>\n\n### Post-release check\n<what was observed after the release, by whom and when, with the evidence link; or \"not measured\" with the reason>\n\n### Blocked\nReason: <...> | Unblocks: <who or what> | Prior status: <status>\n\n### Human acceptance\npending\n\n</details>\n",
+   "log": [
+    "LOG STATUS | 2026-11-12T09:00:00Z | principal | L-01 | open -> pending | https://github.com/exemplo/hub/issues/60#issuecomment-6001",
+    "LOG STATUS | 2026-11-13T09:00:00Z | principal | L-01 | pending -> in-progress | https://github.com/exemplo/hub/issues/60#issuecomment-6002"
+   ]
+  },
+  {
+   "repo": "exemplo/hub",
+   "number": 61,
+   "title": "[L-02] Versão 1.3 com lembrete por push",
+   "status": "completed",
+   "etapa": "Aguardando você",
+   "precisa": "sim",
+   "natureza": "Lançamento",
+   "agent": "",
+   "gates": "",
+   "priority": "high",
+   "inicio": "2026-11-13",
+   "due": "2026-11-17",
+   "updated_at": "2026-11-15T10:00:00Z",
+   "body": "## Resumo\n- **O quê:** Publicar a versão 1.3, com o lembrete por push.\n- **Por quê:** Entrega a primeira história dos lembretes.\n- **Agora:** Marcado como pronto para a sua decisão.\n- **Falta:** Decidir se a versão sai.\n- **Precisa de você:** sim: decidir se a versão sai (go ou no-go)\n\n<details open>\n<summary>Release sheet</summary>\n\n### Release\nVersion: 1.3 | Target date: 2026-11-17 | Kind: release\n\n### Children\n- exemplo/hub#41 [S-041] Lembrete por push\n\n### Go-live checklist\n| Area | Item | Owner | State |\n|---|---|---|---|\n| Engenharia | História 41 aceita | principal | done |\n| Operação | Lista de release conferida (docs/release-checklist.md) | release | pending |\n| Marketing | Nota de versão | marketing | n/a |\n\n### Rollback\n<how to undo the release, who does it, and the signal that triggers it>\n\n### Go decision\nDecided by: <human> | Date: <UTC date> | Decision: <go | no-go> | Decided in: <owner/repo#N or comment link>\n\n### Post-release check\n<what was observed after the release, by whom and when, with the evidence link; or \"not measured\" with the reason>\n\n### Blocked\nReason: <...> | Unblocks: <who or what> | Prior status: <status>\n\n### Human acceptance\npending\n\n</details>\n",
+   "log": [
+    "LOG STATUS | 2026-11-12T09:00:00Z | principal | L-02 | open -> pending | https://github.com/exemplo/hub/issues/61#issuecomment-6101",
+    "LOG STATUS | 2026-11-13T09:00:00Z | principal | L-02 | pending -> in-progress | https://github.com/exemplo/hub/issues/61#issuecomment-6102",
+    "LOG STATUS | 2026-11-14T09:00:00Z | principal | L-02 | in-progress -> in-review | https://github.com/exemplo/hub/issues/61#issuecomment-6103",
+    "LOG STATUS | 2026-11-15T09:00:00Z | principal | L-02 | in-review -> completed | https://github.com/exemplo/hub/issues/61#issuecomment-6104"
+   ]
+  }
+ ]
+}

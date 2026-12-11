@@ -20,7 +20,7 @@
     },
     {
       "id": "scrum-master",
-      "description": "Use to audit the Kanban board and guard its flow: valid Status transitions, Definition of Ready before work, owner and evidence during work, gates and Definition of Done before completion, stale cards. Runs the audit script, charges each owner for content and corrects only derived fields. Never writes requirements, implements, validates or approves. Also available via /board.",
+      "description": "Use to audit the board and guard its flow: valid Status transitions, Definition of Ready before work, owner and evidence during work, gates and Definition of Done before completion, planning cards (ideas, roadmap items, cycles, sessions, releases) and stale cards. Runs the audit script, charges each owner for content and corrects only derived fields. Never writes requirements, implements, validates or approves. Also available via /board.",
       "mode": "diagnostic",
       "tier": "light"
     }
@@ -49,7 +49,22 @@
     {
       "id": "board",
       "role": "scrum-master",
-      "description": "Audit the Kanban board or one card before a Status transition and list what each owner must fix."
+      "description": "Audit the board (delivery and planning cards) or one card before a Status transition and list what each owner must fix."
+    },
+    {
+      "id": "ideas",
+      "role": "product-owner",
+      "description": "Triage the idea inbox or run an ideation round on a theme, and return evaluated ideas with a recommendation for the human to decide."
+    },
+    {
+      "id": "roadmap",
+      "role": "product-owner",
+      "description": "Review the roadmap horizons: propose moves, new roadmap items and dates with reasons, checked independently, for the human to decide."
+    },
+    {
+      "id": "cycle",
+      "role": "product-owner",
+      "description": "Close the current cycle and plan the next one: review facts, retro proposals, next goal and commitment in one card the human answers."
     }
   ]
 }

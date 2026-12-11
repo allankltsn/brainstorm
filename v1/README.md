@@ -17,13 +17,14 @@ A montagem **não altera nenhum arquivo do `guilda`**, exceto três junções me
 | Tipo | Itens |
 |---|---|
 | Papéis (4) | `product-finance`, `cloudflare`, `release`, `scrum-master` |
-| Ações (5) | `/finance`, `/cloudflare`, `/release`, `/board`, `/threat-model` (esta no papel `security` do `guilda`) |
-| Perfis (6) | `external-first`, `product-discovery`, `kanban-board`, `nestjs-prisma`, `edge-cloudflare-vercel`, `guardrails` |
-| Workflows (3) | `external-first.md`, `product-discovery.md`, `kanban-board.md` |
+| Ações (8) | `/finance`, `/cloudflare`, `/release`, `/board`, `/threat-model` (esta no papel `security` do `guilda`), `/ideas`, `/roadmap`, `/cycle` (estas três no papel `product-owner` do `guilda`) |
+| Perfis (7) | `external-first`, `product-discovery`, `kanban-board`, `project-planning`, `nestjs-prisma`, `edge-cloudflare-vercel`, `guardrails` |
+| Workflows (4) | `external-first.md`, `product-discovery.md`, `kanban-board.md`, `project-planning.md` |
 | Política (1) | `untrusted-content.md` |
-| Templates (6) | `prd`, `financial-model`, `threat-model`, `release-checklist`, `launch-plan`, `kanban-card` |
+| Templates (11) | `prd`, `financial-model`, `threat-model`, `release-checklist`, `launch-plan`, `kanban-card`, `idea-card`, `epic-card`, `cycle-card`, `planning-session`, `release-card` |
 | Tabela de resolução | `integrations/plugins/resolution.json`: os 32 papéis, com candidatos externos e reserva |
-| Quadro Kanban | `integrations/kanban/`: auditor do quadro com 25 regras, script de campos e quadro de exemplo |
+| Quadro Kanban | `integrations/kanban/`: auditor do quadro com 25 regras K, script de campos e quadro de exemplo |
+| Planejamento | `integrations/planning/`: estruturas como dados, 29 regras P no mesmo auditor, proposta de configuração, resumo e quadro de exemplo |
 | Mod | `guardrails`: hooks de proteção, teto de custo, alerta de prompt injection e exigência de card no despacho |
 
 Os papéis, ações, workflows e templates estão em inglês e no formato de contrato do `guilda`, para poderem ser promovidos a ele sem reescrita.
@@ -48,6 +49,18 @@ python3 overlay/integrations/kanban/audit_board.py --arquivo overlay/integration
 
 Explicação completa, com diagramas, em [`docs/12-kanban.md`](../docs/12-kanban.md).
 
+### Planejamento de projetos
+
+Com o perfil `project-planning`, o mesmo Project carrega também ideias, roteiro, ciclos, lançamentos, áreas e triagem. O prefixo do título define a natureza do card (`[I-NNN]`, `[E-NN]` ou `[D-N]`, `[C-NN]`, `[PL-NN]`, `[L-NN]`; o resto é entrega), e cada natureza tem estados e regras próprios. O `product-owner` escreve, o principal grava, o `scrum-master` audita, e você decide num card só por período. Os oito modelos do GitHub Projects estão mapeados como estruturas em `blueprints.json`.
+
+```sh
+python3 overlay/integrations/kanban/audit_board.py --arquivo overlay/integrations/planning/example-planning.json --agora 2026-11-16T00:00:00Z
+python3 overlay/integrations/planning/plan_digest.py --arquivo overlay/integrations/planning/example-planning.json --agora 2026-11-16T00:00:00Z
+python3 overlay/integrations/planning/setup_planning.py --listar
+```
+
+O script de configuração só imprime uma proposta; criar campos exige `--aplicar` e a sua autorização, e as views são feitas à mão. Explicação completa, com diagramas, em [`docs/13-planejamento.md`](../docs/13-planejamento.md). Regras, formatos e receitas em [`overlay/integrations/planning/README.md`](overlay/integrations/planning/README.md).
+
 ## Como usar
 
 Requer Python 3.11+ e um checkout do `guilda` 2.0.0.
@@ -65,7 +78,7 @@ python3 scripts/guilda_v1.py instalar /caminho/do/projeto
 python3 scripts/guilda_v1.py instalar /caminho/do/projeto --sem-mod   # só o template
 ```
 
-Perfis padrão: `base`, `product-team`, `github-projects`, `polyrepo`, `vps-k3s`, `external-first`, `product-discovery`, `kanban-board`, `nestjs-prisma`, `edge-cloudflare-vercel`, `guardrails`. Use `--perfis a,b,c` para outro conjunto. Rodar de novo num projeto já instalado atualiza, mantendo os perfis escolhidos.
+Perfis padrão: `base`, `product-team`, `github-projects`, `polyrepo`, `vps-k3s`, `external-first`, `product-discovery`, `kanban-board`, `project-planning`, `nestjs-prisma`, `edge-cloudflare-vercel`, `guardrails`. Use `--perfis a,b,c` para outro conjunto. Rodar de novo num projeto já instalado atualiza, mantendo os perfis escolhidos.
 
 Depois de instalado, a árvore montada é um `guilda` completo: `python build/guilda/install.py`, `python -m guilda upgrade` e os demais comandos funcionam a partir de `build/guilda`.
 
@@ -74,17 +87,18 @@ O mod é documentado em [`overlay/integrations/mod/guardrails/README.md`](overla
 ## Verificação
 
 ```sh
-python3 -m unittest discover -s tests     # 31 testes
+python3 -m unittest discover -s tests     # 70 testes
 python3 scripts/guilda_v1.py verificar    # monta e instala num diretório temporário
 ```
 
 O que foi verificado aqui:
 
-- A árvore montada é aceita pelo `load_source` do `guilda` e instala 32 agentes e 16 comandos, com `check` do `guilda` aprovado.
+- A árvore montada é aceita pelo `load_source` do `guilda` e instala 32 agentes e 19 comandos, com `check` do `guilda` aprovado.
 - Reinstalar não muda nenhum arquivo.
 - Nenhum arquivo do `guilda` muda além das três junções (teste compara byte a byte).
 - Numa instalação real em diretório temporário, o instalador do `guilda` copiou o mod, o Claude Code o instalou e habilitou, e a linha entrou no registro de instalações.
 - Os hooks do mod respondem certo a entradas simuladas (comandos destrutivos, segredos, orçamento, loop, conteúdo externo).
+- As regras do planejamento, o resumo e a proposta de configuração respondem certo a um quadro fictício e a listas de campos salvas (38 dos 70 testes). A leitura ao vivo é exercitada só com um `gh` simulado.
 
 ## Limites conhecidos
 
@@ -97,6 +111,11 @@ O que foi verificado aqui:
 - **Os hooks são barreira, não sandbox,** e a contagem de tokens é aproximada.
 - **O auditor do quadro não foi testado contra o GitHub real.** O modo por arquivo tem testes; o modo ao vivo depende do formato de saída do `gh` e deve ser conferido no primeiro uso.
 - **O hook de despacho só confere se o briefing cita um card.** Ele não consulta o GitHub; quem verifica o estado do card é o auditor.
+- **O planejamento de projetos não foi testado contra o GitHub real.** Isso vale para a leitura de rascunhos, datas e campos de seleção, para a criação de campos (`--aplicar`) e para os filtros das views além de `campo:valor` e `-campo:valor`. Os nomes e o conteúdo dos modelos do GitHub Projects também não foram conferidos na interface.
+- **As views do planejamento são manuais.** O script lista as onze, com o filtro de cada uma; uma estrutura só existe de fato quando você cria as views dela.
+- **Épicos `[E-NN]` e fases `[D-N]` deixaram de receber as regras de entrega,** com ou sem o perfil `project-planning`: agora são auditados como contêineres.
+- **Nada impede tecnicamente a criação de campos.** O hook não pede confirmação para `gh project field-create`; só o contrato exige a sua autorização antes do `--aplicar`.
+- **Cards de entrega que não são código ainda esbarram na regra K-16,** que exige revisão, segurança e QA no mesmo SHA. A Área só fatia o quadro.
 - **A pasta `build/` não é versionada:** contém uma cópia do `guilda` (Apache-2.0) e é regenerada pelo `montar`.
 
 ## Atualizar os projetos existentes

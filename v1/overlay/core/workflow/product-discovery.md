@@ -27,7 +27,9 @@ When workflow/github-projects.md is selected, each phase is an issue of Type `ep
 `[D-N] <phase>` in the hub repository, with one sub-issue per artifact and the same nine
 states. The phase issue moves to `completed` only when the principal has verified that every
 artifact exists and is non-trivial, and to `accepted` only on the human's written decision.
-The next phase is not dispatched before `accepted`.
+The next phase is not dispatched before `accepted`. The phase issue is a roadmap item
+(templates/epic-card.md when the `project-planning` profile is selected), audited as a
+container of its artifacts and not as a delivery card.
 
 ## Rules
 - Artifacts state what was verified, what is a cited reference (source and date) and what

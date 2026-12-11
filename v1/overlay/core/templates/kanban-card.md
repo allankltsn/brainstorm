@@ -2,7 +2,7 @@
 Kanban card (workflow/kanban-board.md). Two layers in one issue body:
   1. "Resumo": the human cover, in Portuguese, five short lines, rewritten on every Status change.
   2. "Agent sheet": the working contract, in English, inside <details>; it only grows.
-Issue title: [S-014] Short imperative title   (also [E-NN], [task-N-role], [bug-N], [spike-N], [D-N])
+Issue title: [S-014] Short imperative title   (also [task-N-role], [bug-N], [spike-N]; epics [E-NN] and phases [D-N] use templates/epic-card.md)
 Project fields (not in the body): Status, Etapa, Precisa de você, Type, Priority, Agent, Gates, Estimate, Sprint.
 Etapa, Precisa de você and Gates are derived; the audit script keeps them in sync. Never edit them by hand.
 Each Status change is one comment: LOG STATUS | <UTC> | <instance> | <id> | <from> -> <to> | <evidence link>

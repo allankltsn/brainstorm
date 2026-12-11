@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1168" height="734" viewBox="0 0 1168 734" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" role="img" aria-label="Várias estruturas, um só Project">
+<title>Várias estruturas, um só Project</title>
+<defs></defs>
+<rect width="1168" height="734" rx="16" fill="#0b1220"/>
+<rect x="36" y="28" width="34" height="4" rx="2" fill="#2dd4bf"/>
+<text x="36" y="58" font-size="20" font-weight="800" fill="#e2e8f0">Várias estruturas, um só Project</text>
+<text x="36" y="80" font-size="12.5" fill="#94a3b8">Cada estrutura são campos e views a mais no quadro do produto; na última linha de cada caixa, os modelos do GitHub Projects que ela espelha</text>
+<rect x="26.0" y="228" width="1116.0" height="282.0" rx="14" fill="#0f1a2e" stroke="#f472b6" stroke-width="1.2" stroke-dasharray="6 5" opacity="0.95"/>
+<text x="40.0" y="248" font-size="12" font-weight="700" fill="#f472b6">Estruturas (blueprints.json)</text>
+
+<rect x="36" y="116" width="1096" height="100" rx="11" fill="#0b2f31" stroke="#2dd4bf" stroke-width="1.6"/>
+<text x="584.0" y="161.0" font-size="13.5" font-weight="700" fill="#e2e8f0" text-anchor="middle">Um GitHub Project por produto</text>
+<text x="584.0" y="179.0" font-size="11" fill="#94a3b8" text-anchor="middle">os nove valores de Status e a tabela de autoridade não mudam</text>
+<rect x="36" y="258" width="250" height="100" rx="11" fill="#3a1230" stroke="#f472b6" stroke-width="1.6"/>
+<text x="161.0" y="289.0" font-size="13.5" font-weight="700" fill="#e2e8f0" text-anchor="middle">Entrega (delivery)</text>
+<text x="161.0" y="307.0" font-size="11" fill="#94a3b8" text-anchor="middle">o quadro Kanban que já existia,</text>
+<text x="161.0" y="321.0" font-size="11" fill="#94a3b8" text-anchor="middle">agora sem os cards de planejamento.</text>
+<text x="161.0" y="335.0" font-size="11" fill="#94a3b8" text-anchor="middle">Espelha: Kanban</text>
+<rect x="318" y="258" width="250" height="100" rx="11" fill="#3a1230" stroke="#f472b6" stroke-width="1.6"/>
+<text x="443.0" y="296.0" font-size="13.5" font-weight="700" fill="#e2e8f0" text-anchor="middle">Ideias (ideas)</text>
+<text x="443.0" y="314.0" font-size="11" fill="#94a3b8" text-anchor="middle">capturar, avaliar e decidir antes de</text>
+<text x="443.0" y="328.0" font-size="11" fill="#94a3b8" text-anchor="middle">virar trabalho. Espelha: Bug tracker</text>
+<rect x="600" y="258" width="250" height="100" rx="11" fill="#3a1230" stroke="#f472b6" stroke-width="1.6"/>
+<text x="725.0" y="289.0" font-size="13.5" font-weight="700" fill="#e2e8f0" text-anchor="middle">Roteiro (roadmap)</text>
+<text x="725.0" y="307.0" font-size="11" fill="#94a3b8" text-anchor="middle">horizontes Agora, Próximo, Depois e</text>
+<text x="725.0" y="321.0" font-size="11" fill="#94a3b8" text-anchor="middle">Algum dia. Espelha: Roadmap, Feature</text>
+<text x="725.0" y="335.0" font-size="11" fill="#94a3b8" text-anchor="middle">release</text>
+<rect x="882" y="258" width="250" height="100" rx="11" fill="#3a1230" stroke="#f472b6" stroke-width="1.6"/>
+<text x="1007.0" y="289.0" font-size="13.5" font-weight="700" fill="#e2e8f0" text-anchor="middle">Áreas (areas)</text>
+<text x="1007.0" y="307.0" font-size="11" fill="#94a3b8" text-anchor="middle">fatia pelo segmento que responde</text>
+<text x="1007.0" y="321.0" font-size="11" fill="#94a3b8" text-anchor="middle">pelo card. Espelha: Product launch,</text>
+<text x="1007.0" y="335.0" font-size="11" fill="#94a3b8" text-anchor="middle">Team planning</text>
+<rect x="36" y="400" width="250" height="100" rx="11" fill="#3a1230" stroke="#f472b6" stroke-width="1.6"/>
+<text x="161.0" y="424.0" font-size="13.5" font-weight="700" fill="#e2e8f0" text-anchor="middle">Ciclo (cycle)</text>
+<text x="161.0" y="442.0" font-size="11" fill="#94a3b8" text-anchor="middle">objetivo, compromisso, revisão e um</text>
+<text x="161.0" y="456.0" font-size="11" fill="#94a3b8" text-anchor="middle">portão por período. Espelha:</text>
+<text x="161.0" y="470.0" font-size="11" fill="#94a3b8" text-anchor="middle">Iterative development, Team</text>
+<text x="161.0" y="484.0" font-size="11" fill="#94a3b8" text-anchor="middle">planning, Team retrospective</text>
+<rect x="318" y="400" width="250" height="100" rx="11" fill="#3a1230" stroke="#f472b6" stroke-width="1.6"/>
+<text x="443.0" y="431.0" font-size="13.5" font-weight="700" fill="#e2e8f0" text-anchor="middle">Triagem (triage)</text>
+<text x="443.0" y="449.0" font-size="11" fill="#94a3b8" text-anchor="middle">o que entrou e ainda não tem</text>
+<text x="443.0" y="463.0" font-size="11" fill="#94a3b8" text-anchor="middle">prioridade, e os bugs. Espelha: Bug</text>
+<text x="443.0" y="477.0" font-size="11" fill="#94a3b8" text-anchor="middle">tracker</text>
+<rect x="600" y="400" width="250" height="100" rx="11" fill="#3a1230" stroke="#f472b6" stroke-width="1.6"/>
+<text x="725.0" y="431.0" font-size="13.5" font-weight="700" fill="#e2e8f0" text-anchor="middle">Lançamento (release)</text>
+<text x="725.0" y="449.0" font-size="11" fill="#94a3b8" text-anchor="middle">cards que convergem numa data, com</text>
+<text x="725.0" y="463.0" font-size="11" fill="#94a3b8" text-anchor="middle">decisão de ir ou não ir. Espelha:</text>
+<text x="725.0" y="477.0" font-size="11" fill="#94a3b8" text-anchor="middle">Feature release, Product launch</text>
+<rect x="882" y="400" width="250" height="100" rx="11" fill="#3b1414" stroke="#f87171" stroke-width="1.6"/>
+<text x="1007.0" y="438.0" font-size="13.5" font-weight="700" fill="#e2e8f0" text-anchor="middle">Portfólio (portfolio)</text>
+<text x="1007.0" y="456.0" font-size="11" fill="#94a3b8" text-anchor="middle">vários produtos: fica para depois;</text>
+<text x="1007.0" y="470.0" font-size="11" fill="#94a3b8" text-anchor="middle">não espelha nenhum modelo</text>
+<rect x="36" y="542" width="532" height="100" rx="11" fill="#1b2538" stroke="#94a3b8" stroke-width="1.6"/>
+<text x="302.0" y="587.0" font-size="13.5" font-weight="700" fill="#e2e8f0" text-anchor="middle">Quatro campos novos</text>
+<text x="302.0" y="605.0" font-size="11" fill="#94a3b8" text-anchor="middle">Natureza (derivado do título), Horizonte, Área e Início</text>
+<rect x="600" y="542" width="532" height="100" rx="11" fill="#3a2b0a" stroke="#fbbf24" stroke-width="1.6"/>
+<text x="866.0" y="587.0" font-size="13.5" font-weight="700" fill="#e2e8f0" text-anchor="middle">Views feitas à mão, por você</text>
+<text x="866.0" y="605.0" font-size="11" fill="#94a3b8" text-anchor="middle">3 obrigatórias (Quadro, que só muda de filtro, Ideias e Horizontes) e 8 opcionais</text>
+
+<rect x="36" y="667" width="12" height="12" rx="3" fill="#0b2f31" stroke="#2dd4bf" stroke-width="1.4"/>
+<text x="54" y="677" font-size="10.5" fill="#94a3b8">guilda (núcleo)</text>
+<rect x="165.77499999999998" y="667" width="12" height="12" rx="3" fill="#3b1414" stroke="#f87171" stroke-width="1.4"/>
+<text x="183.77499999999998" y="677" font-size="10.5" fill="#94a3b8">lacuna ou risco</text>
+<rect x="295.54999999999995" y="667" width="12" height="12" rx="3" fill="#3a2b0a" stroke="#fbbf24" stroke-width="1.4"/>
+<text x="313.54999999999995" y="677" font-size="10.5" fill="#94a3b8">decisão humana</text>
+<rect x="419.3399999999999" y="667" width="12" height="12" rx="3" fill="#1b2538" stroke="#94a3b8" stroke-width="1.4"/>
+<text x="437.3399999999999" y="677" font-size="10.5" fill="#94a3b8">dado ou artefato</text>
+<rect x="555.0999999999999" y="667" width="12" height="12" rx="3" fill="#3a1230" stroke="#f472b6" stroke-width="1.4"/>
+<text x="573.0999999999999" y="677" font-size="10.5" fill="#94a3b8">criado nesta versão</text>
+<text x="36" y="700" font-size="11" fill="#94a3b8">As estruturas estão descritas como dados em blueprints.json. Nada disso foi testado contra o GitHub real, e as views são criadas à mão na interface.</text>
+</svg>

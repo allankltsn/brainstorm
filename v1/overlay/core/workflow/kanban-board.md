@@ -43,8 +43,8 @@ corrects them with `--aplicar`.
 | Aguardando você | blocked, completed |
 | Concluído | accepted, closed |
 
-Views, created by the human in the interface (the CLI cannot create them): **Quadro** (board
-grouped by Etapa, showing Priority, Agent and Gates), **Precisa de mim** (filter
+Views, created by the human in the interface (`gh project` has no view command): **Quadro**
+(board grouped by Etapa, showing Priority, Agent and Gates), **Precisa de mim** (filter
 `Precisa de você: sim`) and **Operação** (table with every field, for audits).
 
 ## Who guarantees what
@@ -63,7 +63,8 @@ Specialists do not talk to each other; everything passes through the principal.
 1. The scrum-master runs the audit (action `board`).
 2. It returns findings grouped by responsible party, with rule IDs, and the list of mechanical
    corrections.
-3. Mechanical corrections (Etapa, Precisa de você, Gates) are applied by the script.
+3. Mechanical corrections (Etapa, Precisa de você, Gates and, with `project-planning`, Natureza)
+   are applied by the script.
 4. The principal returns each content finding to its owner with the card and the rule. Work on
    that card does not advance while an error is open.
 5. The next audit confirms. A finding closes only when the script stops reporting it.
@@ -96,6 +97,10 @@ errors, warnings, stale, waiting on the human.
 
 Errors block; warnings are listed. Privacy becomes a required gate when Scope says
 `Personal data: yes`.
+
+Cards titled `[I-]`, `[E-]`, `[D-]`, `[C-]`, `[PL-]` or `[L-]` are planning cards
+(workflow/project-planning.md), audited with K-01 to K-04, K-06, K-07, K-15 and K-20 to K-23
+plus the P rules, not with the delivery rules.
 
 ## Dispatch needs a card
 No specialist is dispatched without a card reference in the brief, on its own line:

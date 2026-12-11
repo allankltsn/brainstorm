@@ -11,7 +11,7 @@ As duas usam os mesmos hooks de proteção e a mesma regra de escolha de agentes
 
 ![Comparação](assets/estrategias/e01-comparacao.svg)
 
-> **O que foi verificado.** As duas versões têm testes automatizados (25 na v0, 31 na v1) e passam no validador de plugins do Claude Code. A v1 foi instalada de verdade num diretório temporário. **Nenhuma foi usada numa sessão real de trabalho**: os hooks foram testados com entradas simuladas. As imagens de terminal abaixo são saídas reais dos comandos, com os caminhos trocados por `/caminho`.
+> **O que foi verificado.** As duas versões têm testes automatizados (25 na v0, 70 na v1) e passam no validador de plugins do Claude Code. A v1 foi instalada de verdade num diretório temporário. **Nenhuma foi usada numa sessão real de trabalho**: os hooks foram testados com entradas simuladas. As imagens de terminal abaixo são saídas reais dos comandos, com os caminhos trocados por `/caminho`.
 
 ---
 
@@ -69,8 +69,8 @@ O `guilda` já tem gates independentes, regras de evidência, camadas de modelo,
 
 ![Montagem da v1](assets/estrategias/e05-v1-montagem.svg)
 
-1. **Montar.** O script copia um checkout do `guilda` 2.0.0, soma os 40 arquivos da pasta `overlay/` e gera uma árvore `2.0.0+v1`.
-2. **Três junções.** São as únicas alterações em arquivos do `guilda`: o catálogo ganha 4 papéis e 5 ações, a lista de payload ganha os arquivos novos e o registro de mods ganha o `guardrails`. Um teste compara todo o resto byte a byte.
+1. **Montar.** O script copia um checkout do `guilda` 2.0.0, soma os 57 arquivos da pasta `overlay/` e gera uma árvore `2.0.0+v1`.
+2. **Três junções.** São as únicas alterações em arquivos do `guilda`: o catálogo ganha 4 papéis e 8 ações, a lista de payload ganha os arquivos novos e o registro de mods ganha o `guardrails`. Um teste compara todo o resto byte a byte.
 3. **Validar.** A árvore montada é carregada pelo motor do `guilda`. Se ele rejeitar, a montagem falha.
 4. **Instalar.** O `install.py` do `guilda` grava os arquivos no projeto, roda a verificação dele e mantém o manifesto.
 5. **Mod.** Com `--mod guardrails`, o instalador de mods do `guilda` copia os hooks, o Claude Code instala o plugin e uma linha entra no registro de instalações.
@@ -84,13 +84,14 @@ A montagem é defensiva: se o `guilda` mudar de versão ou passar a ter um arqui
 | Tipo | Itens |
 |---|---|
 | Papéis (4) | `product-finance`, `cloudflare`, `release`, `scrum-master` |
-| Ações (5) | `/finance`, `/cloudflare`, `/release`, `/threat-model`, `/board` |
-| Perfis (6) | `external-first`, `product-discovery`, `kanban-board`, `nestjs-prisma`, `edge-cloudflare-vercel`, `guardrails` |
-| Workflows (3) | externo primeiro; descoberta de produto; quadro Kanban |
+| Ações (8) | `/finance`, `/cloudflare`, `/release`, `/threat-model`, `/board`, `/ideas`, `/roadmap`, `/cycle` |
+| Perfis (7) | `external-first`, `product-discovery`, `kanban-board`, `project-planning`, `nestjs-prisma`, `edge-cloudflare-vercel`, `guardrails` |
+| Workflows (4) | externo primeiro; descoberta de produto; quadro Kanban; planejamento de projetos |
 | Política (1) | conteúdo não confiável e prompt injection |
-| Templates (6) | PRD, modelo financeiro, modelo de ameaças, checklist de release, plano de lançamento, card Kanban |
+| Templates (11) | PRD, modelo financeiro, modelo de ameaças, checklist de release, plano de lançamento, card Kanban e os cinco cards de planejamento (ideia, item de roteiro, ciclo, ritual e lançamento) |
 | Tabela | `resolution.json`, com os 32 papéis |
 | Quadro | Auditor do quadro Kanban e script de campos ([detalhes](12-kanban.md)) |
+| Planejamento | Estruturas de planejamento como dados, 29 regras no mesmo auditor, proposta de configuração e resumo ([detalhes](13-planejamento.md)) |
 | Mod | `guardrails` |
 
 Tudo o que é opcional entra como **perfil**. Um projeto que não selecionar `external-first` continua usando só os papéis do `guilda`.

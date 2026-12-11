@@ -78,4 +78,6 @@ Estas não vêm do `guilda`; são recomendações para o repositório e o fluxo 
 | Permissões mínimas no `GITHUB_TOKEN` | Reduzir o impacto de um workflow comprometido |
 | Um Project por produto, não por repositório | Visão única do trabalho |
 
+Como a v1 usa o quadro no dia a dia está em [Gestão por quadro Kanban](12-kanban.md) e em [Planejamento de projetos](13-planejamento.md).
+
 Próximo: [Guilda versus planejamento](08-guilda-vs-planejamento.md).
